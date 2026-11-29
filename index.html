@@ -1,22 +1,86 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منظّم مهامي اليومية</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهامي اليومية — لوحة المهام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="app-wrapper">
+    <header class="top-header">
+      <div>
+        <h1>نظّم يومك بتركيز</h1>
+        <p class="subtitle">خطوة ورا خطوة... خلي إنجازك واضح قدام عينك</p>
+      </div>
+      <span class="status-badge">● وضع التركيز</span>
+    </header>
 
-  <div class="container">
-    <h1>مهامي اليومية</h1>
+    <section class="stats-grid" aria-label="إحصائيات المهام">
+      <div class="stat-card">
+        <span class="stat-label">إجمالي المهام</span>
+        <strong id="totalCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">قيد التنفيذ</span>
+        <strong id="progressCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">مكتملة</span>
+        <strong id="doneCount" class="stat-value">0</strong>
+      </div>
+    </section>
 
-    <div class="input-group">
-      <input type="text" id="taskInput" placeholder="اكتبي مهمة جديدة هنا...">
-      <button id="addBtn">إضافة</button>
-    </div>
+    <section class="progress-card" aria-label="تقدم اليوم">
+      <div class="progress-header">
+        <span class="progress-title">تقدم اليوم</span>
+        <strong id="progressPercent" class="progress-percent">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="progressMotivation" class="progress-note">ابدئي بإضافة أول مهمة عشان تشوفي تقدمك النهاردة.</p>
+    </section>
 
-    <ul id="taskList"></ul>
+    <section class="add-task-card" aria-label="إضافة مهمة جديدة">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="اكتبي مهمة جديدة هنا..." autocomplete="off" />
+        <select id="prioritySelect" aria-label="أولوية المهمة">
+          <option value="normal">عادية</option>
+          <option value="high">عاجلة</option>
+        </select>
+        <button type="button" id="addBtn">+ إضافة</button>
+      </div>
+    </section>
+
+    <main class="board-grid" aria-label="أعمدة المهام">
+      <section class="column" data-status="todo">
+        <div class="column-header">
+          <h2><span class="dot dot-todo"></span> للتنفيذ</h2>
+          <span id="todoBadge" class="col-count">0</span>
+        </div>
+        <ul id="todoList" class="task-list"></ul>
+      </section>
+
+      <section class="column" data-status="inprogress">
+        <div class="column-header">
+          <h2><span class="dot dot-progress"></span> جاري العمل</h2>
+          <span id="inprogressBadge" class="col-count">0</span>
+        </div>
+        <ul id="inprogressList" class="task-list"></ul>
+      </section>
+
+      <section class="column" data-status="done">
+        <div class="column-header">
+          <h2><span class="dot dot-done"></span> مكتمل</h2>
+          <span id="doneBadge" class="col-count">0</span>
+        </div>
+        <ul id="doneList" class="task-list"></ul>
+      </section>
+    </main>
   </div>
 
   <script src="script.js"></script>
