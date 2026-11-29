@@ -1,88 +1,244 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مهامي اليومية — لوحة المهام</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="app-wrapper">
-    <header class="top-header">
-      <div>
-        <h1>نظّم يومك بتركيز</h1>
-        <p class="subtitle">خطوة ورا خطوة... خلي إنجازك واضح قدام عينك</p>
-      </div>
-      <span class="status-badge">● وضع التركيز</span>
-    </header>
+  <script>
+    (function () {
+      const STORAGE_KEY = "neonFocusBoardTasks_v1";
 
-    <section class="stats-grid" aria-label="إحصائيات المهام">
-      <div class="stat-card">
-        <span class="stat-label">إجمالي المهام</span>
-        <strong id="totalCount" class="stat-value">0</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">قيد التنفيذ</span>
-        <strong id="progressCount" class="stat-value">0</strong>
-      </div>
-      <div class="stat-card">
-        <span class="stat-label">مكتملة</span>
-        <strong id="doneCount" class="stat-value">0</strong>
-      </div>
-    </section>
+      const taskInput = document.getElementById("taskInput");
+      const prioritySelect = document.getElementById("prioritySelect");
+      const addBtn = document.getElementById("addBtn");
 
-    <section class="progress-card" aria-label="تقدم اليوم">
-      <div class="progress-header">
-        <span class="progress-title">تقدم اليوم</span>
-        <strong id="progressPercent" class="progress-percent">0%</strong>
-      </div>
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-      <p id="progressMotivation" class="progress-note">ابدئي بإضافة أول مهمة عشان تشوفي تقدمك النهاردة.</p>
-    </section>
+      const todoList = document.getElementById("todoList");
+      const inprogressList = document.getElementById("inprogressList");
+      const doneList = document.getElementById("doneList");
 
-    <section class="add-task-card" aria-label="إضافة مهمة جديدة">
-      <div class="input-group">
-        <input type="text" id="taskInput" placeholder="اكتبي مهمة جديدة هنا..." autocomplete="off" />
-        <select id="prioritySelect" aria-label="أولوية المهمة">
-          <option value="normal">عادية</option>
-          <option value="high">عاجلة</option>
-        </select>
-        <button type="button" id="addBtn">+ إضافة</button>
-      </div>
-    </section>
+      const totalCountEl = document.getElementById("totalCount");
+      const progressCountEl = document.getElementById("progressCount");
+      const doneCountEl = document.getElementById("doneCount");
 
-    <main class="board-grid" aria-label="أعمدة المهام">
-      <section class="column" data-status="todo">
-        <div class="column-header">
-          <h2><span class="dot dot-todo"></span> للتنفيذ</h2>
-          <span id="todoBadge" class="col-count">0</span>
-        </div>
-        <ul id="todoList" class="task-list"></ul>
-      </section>
+      const todoBadge = document.getElementById("todoBadge");
+      const inprogressBadge = document.getElementById("inprogressBadge");
+      const doneBadge = document.getElementById("doneBadge");
 
-      <section class="column" data-status="inprogress">
-        <div class="column-header">
-          <h2><span class="dot dot-progress"></span> جاري العمل</h2>
-          <span id="inprogressBadge" class="col-count">0</span>
-        </div>
-        <ul id="inprogressList" class="task-list"></ul>
-      </section>
+      const progressPercentEl = document.getElementById("progressPercent");
+      const progressFillEl = document.getElementById("progressFill");
+      const progressNoteEl = document.getElementById("progressMotivation");
 
-      <section class="column" data-status="done">
-        <div class="column-header">
-          <h2><span class="dot dot-done"></span> مكتمل</h2>
-          <span id="doneBadge" class="col-count">0</span>
-        </div>
-        <ul id="doneList" class="task-list"></ul>
-      </section>
-    </main>
-  </div>
+      let tasks = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        tasks = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        tasks = [];
+      }
 
-  <script src="script.js"></script>
-</body>
-</html>
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {}
+      }
+
+      function updateStats() {
+        const total = tasks.length;
+        const active = tasks.filter((t) => t.status === "inprogress").length;
+        const done = tasks.filter((t) => t.status === "done").length;
+        const todo = tasks.filter((t) => t.status === "todo").length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        if (totalCountEl) totalCountEl.textContent = total;
+        if (progressCountEl) progressCountEl.textContent = active;
+        if (doneCountEl) doneCountEl.textContent = done;
+
+        if (todoBadge) todoBadge.textContent = todo;
+        if (inprogressBadge) inprogressBadge.textContent = active;
+        if (doneBadge) doneBadge.textContent = done;
+
+        if (progressPercentEl) progressPercentEl.textContent = pct + "%";
+        if (progressFillEl) progressFillEl.style.width = pct + "%";
+
+        if (progressNoteEl) {
+          if (total === 0) {
+            progressNoteEl.textContent = "ابدئي بإضافة أول مهمة عشان تشوفي تقدمك النهاردة.";
+          } else if (pct === 100) {
+            progressNoteEl.textContent = "عاش جداً! خلصتي كل مهامك بنجاح 🎉";
+          } else if (pct >= 50) {
+            progressNoteEl.textContent = "ماشية ممتاز! فاضلك خطوات بسيطة وتقفلي اليوم.";
+          } else {
+            progressNoteEl.textContent = "بداية قوية، ركزي على مهمة واحدة وكمّلي.";
+          }
+        }
+      }
+
+      function renderColumn(listEl, items, emptyMessage) {
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        if (items.length === 0) {
+          const emptyLi = document.createElement("li");
+          emptyLi.className = "empty-col";
+          emptyLi.textContent = emptyMessage;
+          listEl.appendChild(emptyLi);
+          return;
+        }
+
+        items.forEach((task) => {
+          const li = document.createElement("li");
+          li.className = "task-card";
+
+          const top = document.createElement("div");
+          top.className = "task-top";
+
+          const title = document.createElement("span");
+          title.className = "task-title";
+          title.textContent = task.title;
+
+          const badge = document.createElement("span");
+          badge.className =
+            "priority-badge " + (task.priority === "high" ? "badge-high" : "badge-normal");
+          badge.textContent = task.priority === "high" ? "عاجلة" : "عادية";
+
+          top.appendChild(title);
+          top.appendChild(badge);
+
+          const actions = document.createElement("div");
+          actions.className = "task-actions";
+
+          const moveBox = document.createElement("div");
+          moveBox.className = "move-btns";
+
+          if (task.status === "todo") {
+            const startBtn = document.createElement("button");
+            startBtn.type = "button";
+            startBtn.className = "action-btn btn-move";
+            startBtn.textContent = "بدء ←";
+            startBtn.onclick = function () {
+              task.status = "inprogress";
+              saveTasks();
+              renderBoard();
+            };
+            moveBox.appendChild(startBtn);
+          } else if (task.status === "inprogress") {
+            const backBtn = document.createElement("button");
+            backBtn.type = "button";
+            backBtn.className = "action-btn btn-edit";
+            backBtn.textContent = "→ للتنفيذ";
+            backBtn.onclick = function () {
+              task.status = "todo";
+              saveTasks();
+              renderBoard();
+            };
+
+            const finishBtn = document.createElement("button");
+            finishBtn.type = "button";
+            finishBtn.className = "action-btn btn-move";
+            finishBtn.textContent = "إتمام ✓";
+            finishBtn.onclick = function () {
+              task.status = "done";
+              saveTasks();
+              renderBoard();
+            };
+
+            moveBox.appendChild(backBtn);
+            moveBox.appendChild(finishBtn);
+          } else {
+            const reopenBtn = document.createElement("button");
+            reopenBtn.type = "button";
+            reopenBtn.className = "action-btn btn-edit";
+            reopenBtn.textContent = "إعادة فتح";
+            reopenBtn.onclick = function () {
+              task.status = "todo";
+              saveTasks();
+              renderBoard();
+            };
+            moveBox.appendChild(reopenBtn);
+          }
+
+          const sideBox = document.createElement("div");
+          sideBox.className = "move-btns";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "action-btn btn-edit";
+          editBtn.textContent = "تعديل";
+          editBtn.onclick = function () {
+            const nextTitle = prompt("عدّلي نص المهمة:", task.title);
+            if (nextTitle && nextTitle.trim()) {
+              task.title = nextTitle.trim();
+              saveTasks();
+              renderBoard();
+            }
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "action-btn btn-delete";
+          delBtn.textContent = "حذف";
+          delBtn.onclick = function () {
+            tasks = tasks.filter((t) => t.id !== task.id);
+            saveTasks();
+            renderBoard();
+          };
+
+          sideBox.appendChild(editBtn);
+          sideBox.appendChild(delBtn);
+
+          actions.appendChild(moveBox);
+          actions.appendChild(sideBox);
+
+          li.appendChild(top);
+          li.appendChild(actions);
+          listEl.appendChild(li);
+        });
+      }
+
+      function renderBoard() {
+        renderColumn(
+          todoList,
+          tasks.filter((t) => t.status === "todo"),
+          "لا توجد مهام قيد الانتظار"
+        );
+        renderColumn(
+          inprogressList,
+          tasks.filter((t) => t.status === "inprogress"),
+          "ابدئي مهمة من للتنفيذ"
+        );
+        renderColumn(
+          doneList,
+          tasks.filter((t) => t.status === "done"),
+          "المهام المكتملة هتظهر هنا"
+        );
+        updateStats();
+      }
+
+      function addNewTask() {
+        if (!taskInput) return;
+        const text = taskInput.value.trim();
+        if (!text) return;
+
+        tasks.unshift({
+          id: String(Date.now()) + "_" + Math.random().toString(16).slice(2),
+          title: text,
+          priority: prioritySelect ? prioritySelect.value : "normal",
+          status: "todo"
+        });
+
+        taskInput.value = "";
+        saveTasks();
+        renderBoard();
+      }
+
+      if (addBtn) {
+        addBtn.addEventListener("click", addNewTask);
+      }
+
+      if (taskInput) {
+        taskInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addNewTask();
+          }
+        });
+      }
+
+      renderBoard();
+    })();
+  </script>
