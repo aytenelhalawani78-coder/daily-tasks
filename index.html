@@ -1,321 +1,210 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مهامي اليومية — Soft Focus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساحتي الهادئة | Study Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
-:root{
- --bg:#F7F5FA;--surface:#fff;--surface-soft:#F8F6FB;--lavender:#EAE5F2;
- --border:#EAE5F0;--text:#51465F;--muted:#92899D;--purple:#9883B9;
- --purple-dark:#76638F;--green:#9BB29A;--green-soft:#EDF3EC;
- --beige:#D9BFA2;--pink:#C5A9D9;--danger:#B27680;
-}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);padding:24px 16px 40px}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.app-wrapper{max-width:1080px;margin:auto}
-.top-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.top-header h1{margin:0 0 4px;font-size:26px;color:#574968;font-weight:700}
-.subtitle{margin:0;color:var(--muted);font-size:13.5px}
-.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.status-badge{background:var(--green-soft);color:#81977D;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:600}
-.backup-btn,.filter-btn{background:#F4F0F7;color:#766887;border:1px solid #EAE4EF;padding:8px 13px;border-radius:12px;font-size:12px;font-weight:600}
-.backup-btn:hover,.filter-btn:hover{background:#ECE5F2}
-.card{background:var(--surface);border:1px solid #ECE7F1;border-radius:20px;box-shadow:0 3px 14px rgba(75,60,95,.045)}
-.progress-card{padding:20px 22px;margin-bottom:16px;background:var(--lavender)}
-.progress-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.progress-title{font-weight:700;color:#574968;font-size:17px}
-.progress-percent{font-size:28px;font-weight:700;color:#68577C}
-.progress-meta{display:flex;justify-content:space-between;gap:10px;color:#766C81;font-size:13px;margin-bottom:10px}
-.progress-track{height:10px;border-radius:999px;background:#EEEAF2;overflow:hidden}
-.progress-fill{height:100%;width:0;background:#A997C5;border-radius:999px;transition:width .25s ease}
-.progress-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:13px}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-.stat-card{padding:16px 18px;display:flex;flex-direction:column;gap:5px}
-.stat-label{font-size:13px;color:var(--muted)}
-.stat-value{font-size:26px;line-height:1.2;color:#68577C}
-.add-task-card{padding:16px;margin-bottom:16px}
-.section-title{font-size:17px;margin:0 0 12px;color:#574968}
-.input-group{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:9px}
-.input-group:last-child{margin-bottom:0}
-.input-group input,.input-group select{min-width:0;flex:1;padding:11px 13px;border:1px solid #E9E3EF;border-radius:12px;background:#FAF8FC;color:var(--text);outline:none}
-.input-group input::placeholder{color:#A49BAB}
-.input-group input:focus,.input-group select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(152,131,185,.12)}
-#addBtn,.primary-btn{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:11px 20px;font-weight:700}
-#addBtn:hover,.primary-btn:hover{background:var(--purple-dark)}
-.toolbar-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.filter-pills{display:flex;gap:7px;flex-wrap:wrap}
-.filter-btn.active{background:#E9E2F0;color:#69577E;border-color:#D8CBE5}
-.clear-done-btn{background:#F9EAEC;color:var(--danger);border:1px solid #F0DCDD;padding:8px 13px;border-radius:12px;font-size:12px}
-.board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
-.column{padding:16px;min-width:0}
-.column.drag-over{outline:2px dashed var(--purple);outline-offset:2px}
-.column-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #EEEAF2}
-.column-header h2{font-size:16px;margin:0;color:#574968;display:flex;align-items:center;gap:8px}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.dot-todo{background:var(--pink)}.dot-progress{background:var(--beige)}.dot-done{background:var(--green)}
-.col-count{background:#F1EDF5;color:#81758D;border-radius:999px;padding:3px 9px;font-size:12px}
-.task-list{list-style:none;margin:13px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;min-height:12px}
-.task-card{background:#FAF8FC;border:1px solid #EEE9F3;border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:9px}
-.task-card.dragging{opacity:.45}
-.task-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.task-title{font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
-.column[data-status="done"] .task-title{text-decoration:line-through;color:var(--muted)}
-.priority-badge{font-size:11px;padding:3px 8px;border-radius:8px;white-space:nowrap}
-.badge-high{background:#F8E9EF;color:#A96E85}.badge-normal{background:#EAF0F5;color:#71899C}
-.task-meta{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}
-.task-note-text{background:#F1EDF5;padding:6px 9px;border-radius:8px;overflow-wrap:anywhere}
-.task-date-tag{color:#88749F}
-.task-actions{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
-.move-btns{display:flex;gap:6px;flex-wrap:wrap}
-.action-btn{border:0;border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:600}
-.btn-move{background:#EAE3F1;color:#705C87}.btn-edit{background:#F0EDF3;color:#766C81}.btn-delete{background:#F9EAEC;color:#B27680}
-.empty-col{list-style:none;color:#A49BAB;text-align:center;padding:18px 8px;font-size:12px;background:#FAF8FC;border-radius:12px}
-.pomodoro-card{padding:18px 20px;margin-bottom:16px;background:var(--lavender)}
-.pomo-top-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.pomo-info{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.pomo-heading{font-size:16px;font-weight:700;color:#574968}
-.pomo-clock{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:#594A6D;background:#F0EBF5;padding:5px 16px;border-radius:13px;letter-spacing:1px}
-.pomo-modes,.pomo-controls{display:flex;gap:6px;flex-wrap:wrap}
-.mode-pill{border:1px solid #EAE4EF;background:#fff;color:#766887;padding:7px 11px;border-radius:10px;font-size:12px}
-.mode-pill.active{background:#E9E2F0;color:#69577E;border-color:#D8CBE5}
-.pomo-btn{border:0;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:700}
-.pomo-start{background:var(--purple);color:white}.pomo-pause{background:#F7F0E6;color:#927B5C}.pomo-reset{background:#F4F0F7;color:#766887}
-.pomo-custom-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #DCD5E5}
-.custom-field{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--border);padding:6px 9px;border-radius:10px;font-size:12px;color:#766887}
-.custom-field input{width:48px;border:0;background:#FAF8FC;color:var(--text);text-align:center;border-radius:6px;padding:4px}
-.apply-time-btn{background:var(--green-soft);color:#81977D;border:0;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700}
-@media(max-width:850px){.board-grid{grid-template-columns:1fr}.column{padding:14px}}
-@media(max-width:560px){
- body{padding:16px 12px 30px}
- .top-header{align-items:flex-start}
- .top-header h1{font-size:23px}
- .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .stat-card{padding:13px}
- .stat-value{font-size:23px}
- .pomo-top-row{align-items:flex-start}
- .pomo-controls{width:100%}
- .pomo-btn{flex:1}
- #addBtn{flex:0 0 auto}
- .input-group input[type="date"]{flex-basis:100%}
-}
+*{box-sizing:border-box;font-family:'IBM Plex Sans Arabic','Segoe UI',sans-serif}
+:root{--bg:#F7F5FA;--white:#fff;--soft:#FAF8FC;--lav:#EAE5F2;--border:#EAE5F0;--text:#51465F;--muted:#92899D;--purple:#9883B9;--purple2:#76638F;--green:#9BB29A;--greenbg:#EDF3EC;--beige:#D9BFA2;--pink:#C5A9D9;--danger:#B27680}
+body{margin:0;background:var(--bg);color:var(--text);padding:20px 14px 50px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1100px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:26px;margin:0;color:#574968}h2{font-size:18px;margin:0 0 13px;color:#574968}h3{font-size:15px;margin:0 0 8px;color:#655477}
+.subtitle{margin:4px 0 0;color:var(--muted);font-size:13px}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill,.btn,.nav-btn{border:1px solid var(--border);border-radius:12px;background:#F4F0F7;color:#766887;padding:8px 12px;font-size:12px;font-weight:600}
+.pill.green{background:var(--greenbg);color:#81977D;border:0}
+.btn.primary{background:var(--purple);color:white;border:0}.btn.danger{background:#F9EAEC;color:var(--danger);border:0}
+.nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 13px;margin-bottom:10px;scrollbar-width:thin}
+.nav-btn{white-space:nowrap}.nav-btn.active{background:#E9E2F0;color:#69577E;border-color:#D8CBE5}
+.view{display:none}.view.active{display:block}
+.card{background:var(--white);border:1px solid #ECE7F1;border-radius:21px;box-shadow:0 3px 14px rgba(75,60,95,.045);padding:18px;margin-bottom:14px}
+.progress-card,.pomo-card{background:var(--lav)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.muted{color:var(--muted)}.small{font-size:12px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.percent{font-size:28px;font-weight:700;color:#68577C}
+.progress-meta{display:flex;justify-content:space-between;color:#766C81;font-size:13px;margin-bottom:9px}
+.track{height:10px;border-radius:99px;background:#EEEAF2;overflow:hidden}.fill{height:100%;width:0;background:#A997C5;border-radius:99px;transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#fff;border:1px solid #ECE7F1;border-radius:20px;padding:15px}.stat strong{display:block;font-size:25px;color:#68577C}
+input,select,textarea{min-width:0;border:1px solid #E9E3EF;border-radius:12px;background:#FAF8FC;color:var(--text);padding:10px 12px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9883B91f}
+textarea{resize:vertical;min-height:85px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.form-grid .wide{grid-column:1/-1}
+.task-list{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.task-card{background:var(--soft);border:1px solid #EEE9F3;border-radius:16px;padding:13px;display:grid;gap:9px}
+.task-title{font-weight:600;overflow-wrap:anywhere}.task-done{text-decoration:line-through;color:var(--muted)}
+.task-top,.task-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;border-radius:8px;padding:4px 8px;background:#EAF0F5;color:#71899C}.badge.high{background:#F8E9EF;color:#A96E85}.badge.purple{background:#EAE3F1;color:#705C87}
+.action-row{display:flex;gap:6px;flex-wrap:wrap}.action{border:0;border-radius:9px;padding:6px 9px;font-size:11px;background:#F0EDF3;color:#766C81}.action.main{background:#EAE3F1;color:#705C87}.action.del{background:#F9EAEC;color:#B27680}
+.empty{padding:18px;text-align:center;color:#A49BAB;background:var(--soft);border-radius:13px;font-size:13px}
+.toolbar{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:12px 0}
+.search{max-width:330px}
+.pomo-clock{font-size:32px;font-weight:700;color:#594A6D;background:#F0EBF5;border-radius:13px;padding:5px 16px;font-variant-numeric:tabular-nums}
+.pomo-actions{display:flex;gap:7px;flex-wrap:wrap}.pomo-actions button{flex:1;min-width:85px;border:0;border-radius:11px;padding:10px;font-weight:700}
+.start{background:var(--purple);color:white}.pause{background:#F7F0E6;color:#927B5C}.reset{background:#F4F0F7;color:#766887}
+.list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:var(--soft);border:1px solid var(--border);border-radius:15px;padding:13px;display:grid;gap:8px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:8px;overflow-x:auto;padding-bottom:5px}
+.day{background:var(--soft);border:1px solid var(--border);border-radius:13px;padding:10px;min-height:120px}.day strong{display:block;margin-bottom:8px;color:#69577E}.day-entry{font-size:11px;background:#EAE3F1;border-radius:8px;padding:5px;margin:5px 0;overflow-wrap:anywhere}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-day{background:var(--soft);border:1px solid var(--border);border-radius:9px;min-height:72px;padding:6px;font-size:11px}.cal-day.today{border:2px solid var(--purple)}.cal-day.muted-day{opacity:.4}.cal-dot{display:block;background:#C5A9D9;border-radius:6px;padding:2px 4px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-list{display:grid;gap:10px}.bar-line{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;font-size:12px}.bar-track{height:10px;background:#EEEAF2;border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:#A997C5;border-radius:99px}
+.subtasks{display:grid;gap:5px;padding-top:5px;border-top:1px solid #EEEAF2}.subtask{display:flex;align-items:center;gap:7px;font-size:12px}.subtask input{width:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#594A6D;color:white;padding:10px 16px;border-radius:12px;box-shadow:0 5px 20px #51465f30;z-index:10;display:none;max-width:90%;text-align:center}
+@media(max-width:650px){body{padding:15px 11px 35px}h1{font-size:23px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.list-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.card{padding:15px}.search{max-width:none;width:100%}.bar-line{grid-template-columns:90px 1fr 34px}}
+
+/* Added study tools */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flashcard{min-height:130px;display:grid;place-items:center;text-align:center;background:#F0EBF5;border:1px solid #E5DCEC;border-radius:16px;padding:18px;cursor:pointer}
+.flashcard strong{font-size:17px}.flashcard small{color:var(--muted)}
+.timeline{display:grid;gap:8px}.timeline-row{display:grid;grid-template-columns:75px 1fr;gap:10px;align-items:stretch}.timeline-time{color:var(--purple2);font-weight:700;padding:10px 4px}.timeline-content{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:10px}
+.status-select{max-width:150px}.sound-btn.active{background:#E5F0E5;color:#617D61;border-color:#C9DDC8}
+@media(max-width:650px){.feature-grid{grid-template-columns:1fr}.timeline-row{grid-template-columns:58px 1fr}}
+
 </style>
 </head>
-<body>
-<div class="app-wrapper">
-  <header class="top-header">
-    <div>
-      <h1>نظّمي يومك بهدوء 💜</h1>
-      <p class="subtitle">خطوة ورا خطوة... كل إنجاز صغير بيفرق</p>
-    </div>
-    <div class="header-actions">
-      <span class="status-badge">● مساحة تركيز هادئة</span>
-      <button type="button" id="exportBtn" class="backup-btn">تصدير المهام</button>
-      <button type="button" id="importBtn" class="backup-btn">استيراد المهام</button>
-      <input type="file" id="importFile" accept=".json" hidden>
-    </div>
-  </header>
+<body><div class="app">
+<header><div><h1>نظّمي يومك بهدوء 💜</h1><p class="subtitle">مساحتك للمذاكرة والإنجاز خطوة بخطوة</p></div>
+<div class="header-actions"><span class="pill green">● مساحة تركيز هادئة</span><button class="pill" id="exportBtn">تصدير نسخة</button><button class="pill" id="importBtn">استيراد نسخة</button><input id="importFile" type="file" accept=".json" hidden></div></header>
+<nav class="nav" id="nav">
+<button class="nav-btn active" data-view="home">الرئيسية</button><button class="nav-btn" data-view="planner">الجدول الأسبوعي</button><button class="nav-btn" data-view="subjects">المواد</button><button class="nav-btn" data-view="habits">العادات</button><button class="nav-btn" data-view="exams">الامتحانات</button><button class="nav-btn" data-view="notes">ملاحظاتي</button><button class="nav-btn" data-view="calendar">التقويم</button><button class="nav-btn" data-view="analytics">الإحصائيات</button><button class="nav-btn" data-view="achievements">إنجازاتي</button><button class="nav-btn" data-view="flashcards">كروت المراجعة</button><button class="nav-btn" data-view="revision">مركز المراجعة</button><button class="nav-btn" data-view="timeline">خطة اليوم</button><button class="nav-btn" data-view="grades">الدرجات</button><button class="nav-btn" data-view="sounds">أصوات التركيز</button><button class="nav-btn" data-view="journal">يومياتي</button><button class="nav-btn" data-view="challenges">تحديات الأسبوع</button><button class="nav-btn" data-view="resources">مكتبتي</button></nav>
+<section class="view active" id="view-home">
+<div class="card progress-card"><div class="progress-head"><h2>إنجازك اليومي</h2><strong class="percent" id="progressPercent">0%</strong></div><div class="progress-meta"><span id="progressCountText">0 من 0 مهام مكتملة</span><span>كمّلي على مهلك 🌿</span></div><div class="track"><div class="fill" id="progressFill"></div></div><p class="muted small" id="progressMotivation">كل بداية صغيرة تستحق التقدير.</p></div>
+<div class="stats"><div class="stat"><span class="muted small">إجمالي المهام</span><strong id="totalCount">0</strong></div><div class="stat"><span class="muted small">قيد التنفيذ</span><strong id="progressCount">0</strong></div><div class="stat"><span class="muted small">مكتملة</span><strong id="doneCount">0</strong></div></div>
+<div class="card pomo-card"><div class="row"><h2>وقت التركيز</h2><span class="pomo-clock" id="pomoDisplay">25:00</span></div><div class="row" style="margin:12px 0"><div class="action-row"><button class="pill active" id="focusModeBtn">تركيز</button><button class="pill" id="breakModeBtn">استراحة</button></div><div class="pomo-actions"><button class="start" id="pomoStartBtn">ابدئي</button><button class="pause" id="pomoPauseBtn">إيقاف مؤقت</button><button class="reset" id="pomoResetBtn">إعادة</button></div></div><div class="form-grid"><label class="small muted">مدة التركيز بالدقائق<input id="customFocusInput" type="number" min="1" max="180" value="25"></label><label class="small muted">مدة الاستراحة بالدقائق<input id="customBreakInput" type="number" min="1" max="60" value="5"></label><button class="btn primary wide" id="applyCustomPomoBtn">حفظ المدة</button></div></div>
+<div class="card"><h2>إضافة مهمة جديدة</h2><div class="form-grid"><input id="taskInput" placeholder="اكتبي اسم المهمة..."><select id="prioritySelect"><option value="normal">أولوية عادية</option><option value="high">أولوية عالية</option></select><input id="noteInput" placeholder="ملاحظة أو تفاصيل (اختياري)"><input id="dueDateInput" type="date"><select id="taskSubject"><option value="">بدون مادة</option></select><label class="small muted">موعد التذكير (اختياري)<input id="reminderAt" type="datetime-local"></label><button class="btn primary wide" id="addBtn">+ إضافة المهمة</button></div></div>
+<div class="toolbar"><input class="search" id="searchInput" placeholder="🔎 ابحثي عن مهمة أو ملاحظة..."><div class="action-row"><button class="pill active filter-btn" data-filter="all">الكل</button><button class="pill filter-btn" data-filter="high">العاجلة</button><button class="pill filter-btn" data-filter="normal">العادية</button><button class="btn danger" id="clearDoneBtn">مسح المكتمل</button></div></div>
+<div class="list-grid">
+<div class="card"><div class="row"><h2>للتنفيذ</h2><span class="pill" id="todoBadge">0</span></div><ul class="task-list" id="todoList"></ul></div>
+<div class="card"><div class="row"><h2>جاري العمل</h2><span class="pill" id="inprogressBadge">0</span></div><ul class="task-list" id="inprogressList"></ul></div>
+<div class="card"><div class="row"><h2>مكتمل</h2><span class="pill" id="doneBadge">0</span></div><ul class="task-list" id="doneList"></ul></div>
+</div></section>
+<section class="view" id="view-planner"><div class="card"><h2>الجدول الأسبوعي</h2><form id="plannerForm" class="form-grid"><input id="planTitle" placeholder="اسم المحاضرة أو جلسة المذاكرة" required><select id="planDay"><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option><option value="6">السبت</option></select><input id="planTime" type="time" required><select id="planSubject"><option value="">بدون مادة</option></select><button class="btn primary wide">إضافة للجدول</button></form></div><div class="card"><div class="week-grid" id="weekGrid"></div></div></section>
+<section class="view" id="view-subjects"><div class="card"><h2>متابعة المواد</h2><form id="subjectForm" class="form-grid"><input id="subjectName" placeholder="اسم المادة" required><input id="subjectGoal" type="number" min="1" placeholder="عدد المحاضرات / الوحدات (اختياري)"><button class="btn primary wide">إضافة مادة</button></form></div><div class="list-grid" id="subjectList"></div></section>
+<section class="view" id="view-habits"><div class="card"><h2>عاداتك اليومية 🌱</h2><form id="habitForm" class="form-grid"><input id="habitName" placeholder="مثال: مراجعة 20 دقيقة" required><button class="btn primary wide">إضافة عادة</button></form><p class="muted small" id="habitDate"></p><div id="habitList" class="list-grid"></div></div></section>
+<section class="view" id="view-exams"><div class="card"><h2>عداد الامتحانات</h2><form id="examForm" class="form-grid"><input id="examName" placeholder="اسم الامتحان أو المادة" required><input id="examDate" type="date" required><input id="examDetails" class="wide" placeholder="تفاصيل أو أجزاء للمراجعة (اختياري)"><button class="btn primary wide">إضافة امتحان</button></form></div><div class="list-grid" id="examList"></div></section>
+<section class="view" id="view-notes"><div class="card"><h2>ملاحظات المذاكرة</h2><form id="noteForm" class="form-grid"><input id="studyNoteTitle" placeholder="عنوان الملاحظة" required><select id="noteSubject"><option value="">بدون مادة</option></select><textarea id="studyNoteBody" class="wide" placeholder="اكتبي ملخصك أو أفكارك هنا..." required></textarea><button class="btn primary wide">حفظ الملاحظة</button></form></div><div class="list-grid" id="notesList"></div></section>
+<section class="view" id="view-calendar"><div class="card"><div class="calendar-head"><button class="pill" id="prevMonth">← السابق</button><h2 id="monthLabel"></h2><button class="pill" id="nextMonth">التالي →</button></div><div class="calendar" id="calendarGrid"></div><p class="muted small">المهام والامتحانات المسجلة بتواريخ هتظهر هنا.</p></div></section>
+<section class="view" id="view-analytics"><div class="card"><h2>إحصائيات تقدمك</h2><div class="stats"><div class="stat"><span class="muted small">المهام المكتملة</span><strong id="aDone">0</strong></div><div class="stat"><span class="muted small">نسبة الإنجاز</span><strong id="aRate">0%</strong></div><div class="stat"><span class="muted small">جلسات التركيز</span><strong id="aFocus">0</strong></div></div></div><div class="card"><h2>توزيع المهام حسب الحالة</h2><div class="bar-list" id="analyticsBars"></div></div></section>
+<section class="view" id="view-achievements"><div class="card"><h2>إنجازاتك وشاراتك 🏅</h2><p class="muted small">كل خطوة صغيرة بتتحسب. الشارات بتتفتح تلقائيًا مع تقدمك.</p><div class="list-grid" id="achievementList"></div></div></section>
 
-  <section class="progress-card card" aria-label="تقدم اليوم">
-    <div class="progress-header">
-      <span class="progress-title">إنجازك اليومي</span>
-      <strong id="progressPercent" class="progress-percent">0%</strong>
-    </div>
-    <div class="progress-meta">
-      <span id="progressCountText">0 من 0 مهام مكتملة</span>
-      <span>كمّلي على مهلك 🌿</span>
-    </div>
-    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-    <p id="progressMotivation" class="progress-note">ابدئي بإضافة أول مهمة ليظهر تقدمك هنا.</p>
-  </section>
-
-  <section class="stats-grid" aria-label="إحصائيات المهام">
-    <div class="stat-card card"><span class="stat-label">إجمالي المهام</span><strong id="totalCount" class="stat-value">0</strong></div>
-    <div class="stat-card card"><span class="stat-label">قيد التنفيذ</span><strong id="progressCount" class="stat-value">0</strong></div>
-    <div class="stat-card card"><span class="stat-label">مكتملة</span><strong id="doneCount" class="stat-value">0</strong></div>
-  </section>
-
-  <section class="pomodoro-card card" aria-label="مؤقت التركيز">
-    <div class="pomo-top-row">
-      <div class="pomo-info">
-        <span class="pomo-heading">وقت التركيز</span>
-        <span id="pomoDisplay" class="pomo-clock">25:00</span>
-        <div class="pomo-modes">
-          <button type="button" id="focusModeBtn" class="mode-pill active">تركيز</button>
-          <button type="button" id="breakModeBtn" class="mode-pill">استراحة</button>
-        </div>
-      </div>
-      <div class="pomo-controls">
-        <button type="button" id="pomoStartBtn" class="pomo-btn pomo-start">ابدئي</button>
-        <button type="button" id="pomoPauseBtn" class="pomo-btn pomo-pause">إيقاف مؤقت</button>
-        <button type="button" id="pomoResetBtn" class="pomo-btn pomo-reset">إعادة</button>
-      </div>
-    </div>
-    <div class="pomo-custom-row">
-      <label class="custom-field">مدة التركيز <input type="number" id="customFocusInput" min="1" max="180" value="25"> دقيقة</label>
-      <label class="custom-field">مدة الاستراحة <input type="number" id="customBreakInput" min="1" max="60" value="5"> دقيقة</label>
-      <button type="button" id="applyCustomPomoBtn" class="apply-time-btn">حفظ المدة</button>
-    </div>
-  </section>
-
-  <section class="add-task-card card">
-    <h2 class="section-title">إضافة مهمة جديدة</h2>
-    <div class="input-group">
-      <input type="text" id="taskInput" placeholder="اكتبي اسم المهمة..." autocomplete="off">
-      <select id="prioritySelect" aria-label="أولوية المهمة">
-        <option value="normal">أولوية عادية</option>
-        <option value="high">أولوية عالية</option>
-      </select>
-      <button type="button" id="addBtn">+ إضافة</button>
-    </div>
-    <div class="input-group">
-      <input type="text" id="noteInput" placeholder="ملاحظة أو تفاصيل (اختياري)" autocomplete="off">
-      <input type="date" id="dueDateInput" aria-label="تاريخ المهمة">
-    </div>
-  </section>
-
-  <div class="toolbar-row">
-    <div class="filter-pills" role="group" aria-label="فلترة المهام">
-      <button type="button" class="filter-btn active" data-filter="all">كل المهام</button>
-      <button type="button" class="filter-btn" data-filter="high">العاجلة</button>
-      <button type="button" class="filter-btn" data-filter="normal">العادية</button>
-    </div>
-    <button type="button" id="clearDoneBtn" class="clear-done-btn">مسح المهام المكتملة</button>
-  </div>
-
-  <main class="board-grid" aria-label="قائمة المهام">
-    <section class="column card" data-status="todo">
-      <div class="column-header"><h2><span class="dot dot-todo"></span> للتنفيذ</h2><span id="todoBadge" class="col-count">0</span></div>
-      <ul id="todoList" class="task-list"></ul>
-    </section>
-    <section class="column card" data-status="inprogress">
-      <div class="column-header"><h2><span class="dot dot-progress"></span> جاري العمل</h2><span id="inprogressBadge" class="col-count">0</span></div>
-      <ul id="inprogressList" class="task-list"></ul>
-    </section>
-    <section class="column card" data-status="done">
-      <div class="column-header"><h2><span class="dot dot-done"></span> مكتمل</h2><span id="doneBadge" class="col-count">0</span></div>
-      <ul id="doneList" class="task-list"></ul>
-    </section>
-  </main>
-</div>
-
+<section class="view" id="view-flashcards"><div class="card"><h2>كروت المراجعة 🃏</h2><form id="flashForm" class="form-grid"><input id="flashQ" placeholder="السؤال أو المصطلح" required><input id="flashA" placeholder="الإجابة" required><select id="flashSubject"><option value="">بدون مادة</option></select><button class="btn primary wide">إضافة كارت</button></form></div><div class="feature-grid" id="flashList"></div></section>
+<section class="view" id="view-revision"><div class="card"><h2>مركز المراجعة 📚</h2><form id="revisionForm" class="form-grid"><input id="revisionTitle" placeholder="اسم الدرس أو الوحدة" required><select id="revisionSubject"><option value="">بدون مادة</option></select><button class="btn primary wide">إضافة للمراجعة</button></form></div><div class="list-grid" id="revisionList"></div></section>
+<section class="view" id="view-timeline"><div class="card"><h2>الخط الزمني لليوم ⏰</h2><form id="timelineForm" class="form-grid"><input id="timelineTitle" placeholder="جلسة مذاكرة أو نشاط" required><input id="timelineTime" type="time" required><input id="timelineDuration" type="number" min="5" max="600" value="30" placeholder="المدة بالدقائق"><button class="btn primary wide">إضافة لليوم</button></form></div><div class="card"><div class="timeline" id="timelineList"></div></div></section>
+<section class="view" id="view-grades"><div class="card"><h2>حاسبة الدرجات 🎓</h2><form id="gradeForm" class="form-grid"><input id="gradeName" placeholder="اسم الاختبار أو التقييم" required><input id="gradeScore" type="number" min="0" step="any" placeholder="درجتك" required><input id="gradeMax" type="number" min="0.01" step="any" placeholder="الدرجة النهائية" required><button class="btn primary wide">إضافة الدرجة</button></form></div><div class="card"><div class="row"><strong>المتوسط العام</strong><strong id="gradeAverage" class="percent">—</strong></div><div id="gradeList"></div></div></section>
+<section class="view" id="view-sounds"><div class="card"><h2>أصوات التركيز 🎧</h2><p class="muted small">اختاري صوتًا هادئًا. الصوت يعمل بعد الضغط، ويمكن إيقافه في أي وقت.</p><div class="action-row"><button class="pill sound-btn" data-sound="rain">🌧️ مطر هادئ</button><button class="pill sound-btn" data-sound="noise">🌿 ضوضاء ناعمة</button><button class="pill sound-btn" data-sound="brown">🌊 صوت عميق</button><button class="btn danger" id="stopSoundBtn">إيقاف الصوت</button></div><p id="soundStatus" class="small muted">لا يوجد صوت يعمل الآن.</p></div></section>
+<section class="view" id="view-journal"><div class="card"><h2>يوميات المذاكرة ✍️</h2><form id="journalForm" class="form-grid"><input id="journalTitle" placeholder="عنوان اليوم" required><textarea id="journalBody" class="wide" placeholder="إيه اللي أنجزتيه؟ وإيه اللي اتعلمتيه؟" required></textarea><button class="btn primary wide">حفظ اليوميات</button></form></div><div class="list-grid" id="journalList"></div></section>
+<section class="view" id="view-challenges"><div class="card"><h2>تحديات الأسبوع 🌷</h2><form id="challengeForm" class="form-grid"><input id="challengeTitle" placeholder="مثال: مراجعة 3 دروس" required><input id="challengeTarget" type="number" min="1" max="100" value="3" required><button class="btn primary wide">إنشاء تحدي</button></form></div><div class="list-grid" id="challengeList"></div></section>
+<section class="view" id="view-resources"><div class="card"><h2>مكتبة المصادر 🔖</h2><form id="resourceForm" class="form-grid"><input id="resourceTitle" placeholder="اسم الملف أو المصدر" required><input id="resourceUrl" type="url" placeholder="رابط https://..." required><select id="resourceSubject"><option value="">بدون مادة</option></select><button class="btn primary wide">حفظ المصدر</button></form></div><div class="list-grid" id="resourceList"></div></section>
+</div><div class="toast" id="toast" role="status"></div>
 <script>
-(function(){
-  "use strict";
-  // نفس مفاتيح التخزين القديمة للحفاظ على المهام والمؤقت المحفوظين
-  const STORAGE_KEY = "neonFocusBoardTasks_v1";
-  const POMO_KEY = "neonFocusBoardPomo_v1";
-  const $ = id => document.getElementById(id);
-
-  const taskInput=$("taskInput"),noteInput=$("noteInput"),dueDateInput=$("dueDateInput"),prioritySelect=$("prioritySelect");
-  const todoList=$("todoList"),inprogressList=$("inprogressList"),doneList=$("doneList");
-  const filterBtns=[...document.querySelectorAll(".filter-btn")];
-  let currentFilter="all",draggedTaskId=null,tasks=[];
-
-  try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");tasks=Array.isArray(saved)?saved:[];}catch(e){tasks=[];}
-
-  function saveTasks(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));}catch(e){alert("تعذر حفظ المهام على هذا الجهاز.");}}
-  function filtered(status){return tasks.filter(t=>t.status===status&&(currentFilter==="all"||t.priority===currentFilter));}
-  function updateStats(){
-    const total=tasks.length,active=tasks.filter(t=>t.status==="inprogress").length,done=tasks.filter(t=>t.status==="done").length,todo=tasks.filter(t=>t.status==="todo").length;
-    $("totalCount").textContent=total;$("progressCount").textContent=active;$("doneCount").textContent=done;
-    $("todoBadge").textContent=todo;$("inprogressBadge").textContent=active;$("doneBadge").textContent=done;
-    const pct=total?Math.round(done/total*100):0;
-    $("progressPercent").textContent=pct+"%";$("progressFill").style.width=pct+"%";
-    $("progressCountText").textContent=done+" من "+total+" مهام مكتملة";
-    $("progressMotivation").textContent=total===0?"ابدئي بإضافة أول مهمة ليظهر تقدمك هنا.":pct===100?"رائع! أنجزتِ كل المهام، خدي وقتًا للاحتفال بإنجازك 🌷":pct>=50?"تقدم جميل! كمّلي خطوة ورا خطوة.":"كل بداية صغيرة تستحق التقدير. اختاري مهمة واحدة وابدئي.";
-  }
-  function makeButton(label,cls,handler){
-    const b=document.createElement("button");b.type="button";b.className="action-btn "+cls;b.textContent=label;b.addEventListener("click",handler);return b;
-  }
-  function renderColumn(list,items,status){
-    list.innerHTML="";
-    if(!items.length){const empty=document.createElement("li");empty.className="empty-col";empty.textContent=status==="todo"?"لا توجد مهام قيد الانتظار":status==="inprogress"?"ابدئي مهمة من قائمة التنفيذ":"المهام المكتملة هتظهر هنا";list.appendChild(empty);return;}
-    items.forEach(task=>{
-      const li=document.createElement("li");li.className="task-card";li.draggable=true;li.dataset.id=task.id;
-      li.addEventListener("dragstart",()=>{draggedTaskId=task.id;li.classList.add("dragging");});
-      li.addEventListener("dragend",()=>{draggedTaskId=null;li.classList.remove("dragging");});
-      const top=document.createElement("div");top.className="task-top";
-      const title=document.createElement("span");title.className="task-title";title.textContent=task.title||"مهمة بدون عنوان";
-      const badge=document.createElement("span");badge.className="priority-badge "+(task.priority==="high"?"badge-high":"badge-normal");badge.textContent=task.priority==="high"?"عاجلة":"عادية";
-      top.append(title,badge);li.appendChild(top);
-      if(task.note||task.dueDate){const meta=document.createElement("div");meta.className="task-meta";
-        if(task.note){const note=document.createElement("div");note.className="task-note-text";note.textContent=task.note;meta.appendChild(note);}
-        if(task.dueDate){const date=document.createElement("span");date.className="task-date-tag";date.textContent="📅 الموعد: "+task.dueDate;meta.appendChild(date);}
-        li.appendChild(meta);
-      }
-      const actions=document.createElement("div");actions.className="task-actions";const moves=document.createElement("div");moves.className="move-btns";const side=document.createElement("div");side.className="move-btns";
-      if(task.status==="todo")moves.appendChild(makeButton("بدء ←","btn-move",()=>changeStatus(task,"inprogress")));
-      else if(task.status==="inprogress"){moves.appendChild(makeButton("→ للتنفيذ","btn-edit",()=>changeStatus(task,"todo")));moves.appendChild(makeButton("إتمام ✓","btn-move",()=>changeStatus(task,"done")));}
-      else moves.appendChild(makeButton("إعادة فتح","btn-edit",()=>changeStatus(task,"todo")));
-      side.appendChild(makeButton("تعديل","btn-edit",()=>editTask(task)));
-      side.appendChild(makeButton("حذف","btn-delete",()=>{if(confirm("هل تريدين حذف هذه المهمة؟")){tasks=tasks.filter(t=>t.id!==task.id);saveTasks();renderBoard();}}));
-      actions.append(moves,side);li.appendChild(actions);list.appendChild(li);
-    });
-  }
-  function changeStatus(task,status){task.status=status;saveTasks();renderBoard();}
-  function editTask(task){
-    const title=prompt("عدّلي نص المهمة:",task.title);if(title===null||!title.trim())return;
-    const note=prompt("عدّلي الملاحظة (اتركيها فارغة للمسح):",task.note||"");if(note===null)return;
-    task.title=title.trim();task.note=note.trim();saveTasks();renderBoard();
-  }
-  function renderBoard(){renderColumn(todoList,filtered("todo"),"todo");renderColumn(inprogressList,filtered("inprogress"),"inprogress");renderColumn(doneList,filtered("done"),"done");updateStats();}
-  function addTask(){
-    const title=taskInput.value.trim();if(!title){alert("اكتبي اسم المهمة الأول.");taskInput.focus();return;}
-    tasks.unshift({id:String(Date.now())+"_"+Math.random().toString(16).slice(2),title,note:noteInput.value.trim(),dueDate:dueDateInput.value,priority:prioritySelect.value,status:"todo"});
-    taskInput.value="";noteInput.value="";dueDateInput.value="";saveTasks();renderBoard();taskInput.focus();
-  }
-  $("addBtn").addEventListener("click",addTask);
-  [taskInput,noteInput].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addTask();}}));
-  filterBtns.forEach(btn=>btn.addEventListener("click",()=>{filterBtns.forEach(b=>b.classList.remove("active"));btn.classList.add("active");currentFilter=btn.dataset.filter||"all";renderBoard();}));
-  $("clearDoneBtn").addEventListener("click",()=>{if(!tasks.some(t=>t.status==="done"))return;if(confirm("هل تريدين مسح كل المهام المكتملة؟")){tasks=tasks.filter(t=>t.status!=="done");saveTasks();renderBoard();}});
-  document.querySelectorAll(".column").forEach(col=>{
-    col.addEventListener("dragover",e=>{e.preventDefault();col.classList.add("drag-over");});
-    col.addEventListener("dragleave",()=>col.classList.remove("drag-over"));
-    col.addEventListener("drop",e=>{e.preventDefault();col.classList.remove("drag-over");if(!draggedTaskId)return;const t=tasks.find(x=>x.id===draggedTaskId);if(t){t.status=col.dataset.status;saveTasks();renderBoard();}});
-  });
-  $("exportBtn").addEventListener("click",()=>{
-    const blob=new Blob([JSON.stringify(tasks,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download="daily-tasks-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  });
-  $("importBtn").addEventListener("click",()=>$("importFile").click());
-  $("importFile").addEventListener("change",e=>{
-    const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();
-    reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data))throw new Error("invalid");tasks=data;saveTasks();renderBoard();alert("تم استيراد المهام بنجاح.");}catch(err){alert("الملف غير صالح.");}};
-    reader.readAsText(file);e.target.value="";
-  });
-
-  // Pomodoro timer
-  let focusMinutes=25,breakMinutes=5,currentMode="focus",remaining=1500,duration=1500,interval=null;
-  try{const p=JSON.parse(localStorage.getItem(POMO_KEY)||"{}");if(p.focus>=1&&p.focus<=180)focusMinutes=Number(p.focus);if(p.break>=1&&p.break<=60)breakMinutes=Number(p.break);}catch(e){}
-  $("customFocusInput").value=focusMinutes;$("customBreakInput").value=breakMinutes;
-  function stopTimer(){if(interval){clearInterval(interval);interval=null;}}
-  function showTimer(){const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("pomoDisplay").textContent=m+":"+s;}
-  function updateModeButtons(){$("focusModeBtn").textContent="تركيز ("+focusMinutes+"د)";$("breakModeBtn").textContent="استراحة ("+breakMinutes+"د)";}
-  function switchMode(mode){stopTimer();currentMode=mode;duration=(mode==="focus"?focusMinutes:breakMinutes)*60;remaining=duration;$("focusModeBtn").classList.toggle("active",mode==="focus");$("breakModeBtn").classList.toggle("active",mode==="break");showTimer();}
-  $("focusModeBtn").addEventListener("click",()=>switchMode("focus"));
-  $("breakModeBtn").addEventListener("click",()=>switchMode("break"));
-  $("pomoStartBtn").addEventListener("click",()=>{
-    if(interval)return;
-    if(remaining<=0)remaining=duration;
-    interval=setInterval(()=>{if(remaining>0){remaining--;showTimer();}else{stopTimer();alert(currentMode==="focus"?"انتهى وقت التركيز! خدي استراحة قصيرة 🌷":"انتهت الاستراحة! ارجعي لمهمتك بهدوء.");}},1000);
-  });
-  $("pomoPauseBtn").addEventListener("click",stopTimer);
-  $("pomoResetBtn").addEventListener("click",()=>{stopTimer();remaining=duration;showTimer();});
-  $("applyCustomPomoBtn").addEventListener("click",()=>{
-    const f=Number($("customFocusInput").value),b=Number($("customBreakInput").value);
-    if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60){alert("مدة التركيز من 1 إلى 180 دقيقة، والاستراحة من 1 إلى 60 دقيقة.");return;}
-    focusMinutes=f;breakMinutes=b;try{localStorage.setItem(POMO_KEY,JSON.stringify({focus:f,break:b}));}catch(e){}
-    updateModeButtons();switchMode(currentMode);
-  });
-  [$("customFocusInput"),$("customBreakInput")].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter")$("applyCustomPomoBtn").click();}));
-  updateModeButtons();showTimer();renderBoard();
+(()=>{"use strict";
+const $=id=>document.getElementById(id);
+const KEYS={tasks:"neonFocusBoardTasks_v1",pomo:"neonFocusBoardPomo_v1",planner:"softFocusPlanner_v1",subjects:"softFocusSubjects_v1",habits:"softFocusHabits_v1",exams:"softFocusExams_v1",notes:"softFocusNotes_v1",focus:"softFocusFocusSessions_v1",flash:"softFocusFlashcards_v1",revision:"softFocusRevision_v1",timeline:"softFocusTimeline_v1",grades:"softFocusGrades_v1",journal:"softFocusJournal_v1",challenges:"softFocusChallenges_v1",resources:"softFocusResources_v1"};
+const read=(k,fallback=[])=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v===null?fallback:v}catch{return fallback}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast("مساحة التخزين ممتلئة؛ صدّري نسخة احتياطية.")}};
+let tasks=read(KEYS.tasks),planner=read(KEYS.planner),subjects=read(KEYS.subjects),habits=read(KEYS.habits),exams=read(KEYS.exams),notes=read(KEYS.notes),focusSessions=read(KEYS.focus,0);
+let flashcards=read(KEYS.flash),revisions=read(KEYS.revision),timeline=read(KEYS.timeline),grades=read(KEYS.grades),journal=read(KEYS.journal),challenges=read(KEYS.challenges),resources=read(KEYS.resources);
+if(!Array.isArray(tasks))tasks=[];if(!Array.isArray(planner))planner=[];if(!Array.isArray(subjects))subjects=[];if(!Array.isArray(habits))habits=[];if(!Array.isArray(exams))exams=[];if(!Array.isArray(notes))notes=[];if(!Array.isArray(flashcards))flashcards=[];if(!Array.isArray(revisions))revisions=[];if(!Array.isArray(timeline))timeline=[];if(!Array.isArray(grades))grades=[];if(!Array.isArray(journal))journal=[];if(!Array.isArray(challenges))challenges=[];if(!Array.isArray(resources))resources=[];
+let filter="all",search="",monthCursor=new Date();monthCursor.setDate(1);
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(msg){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",2600)}
+function saveAll(){write(KEYS.tasks,tasks);write(KEYS.planner,planner);write(KEYS.subjects,subjects);write(KEYS.habits,habits);write(KEYS.exams,exams);write(KEYS.notes,notes);write(KEYS.focus,focusSessions);write(KEYS.flash,flashcards);write(KEYS.revision,revisions);write(KEYS.timeline,timeline);write(KEYS.grades,grades);write(KEYS.journal,journal);write(KEYS.challenges,challenges);write(KEYS.resources,resources)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function subjectOptions(){const opts='<option value="">بدون مادة</option>'+subjects.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");["taskSubject","planSubject","noteSubject","flashSubject","revisionSubject","resourceSubject"].forEach(id=>{if($(id))$(id).innerHTML=opts})}
+function updateHome(){
+ const total=tasks.length,done=tasks.filter(t=>t.status==="done").length,active=tasks.filter(t=>t.status==="inprogress").length,pct=total?Math.round(done/total*100):0;
+ $("totalCount").textContent=total;$("progressCount").textContent=active;$("doneCount").textContent=done;$("progressPercent").textContent=pct+"%";$("progressFill").style.width=pct+"%";$("progressCountText").textContent=`${done} من ${total} مهام مكتملة`;
+ $("progressMotivation").textContent=total===0?"ابدئي بإضافة أول مهمة ليظهر تقدمك هنا.":pct===100?"رائع! أنجزتِ كل المهام 🌷":pct>=50?"تقدم جميل! كمّلي خطوة ورا خطوة.":"كل بداية صغيرة تستحق التقدير.";
+ $("todoBadge").textContent=tasks.filter(t=>t.status==="todo").length;$("inprogressBadge").textContent=active;$("doneBadge").textContent=done;
+ renderTasks();renderSubjects();renderAnalytics();renderAchievements();
+}
+function renderTasks(){
+ const statuses=[["todo","todoList"],["inprogress","inprogressList"],["done","doneList"]];
+ statuses.forEach(([status,id])=>{const list=$(id);list.innerHTML="";let items=tasks.filter(t=>t.status===status&&(filter==="all"||t.priority===filter)&&(!search||[t.title,t.note].join(" ").toLowerCase().includes(search)));
+ if(!items.length){list.innerHTML='<li class="empty">لا توجد مهام هنا حاليًا</li>';return}
+ items.forEach(t=>{if(!Array.isArray(t.subtasks))t.subtasks=[];const li=document.createElement("li");li.className="task-card";
+ const sub=t.subtasks.map((st,i)=>`<label class="subtask"><input type="checkbox" data-sub="${i}" ${st.done?"checked":""}> <span>${esc(st.title)}</span></label>`).join("");
+ const subject=subjects.find(s=>s.id===t.subjectId);
+ li.innerHTML=`<div class="task-top"><span class="task-title ${status==="done"?"task-done":""}">${esc(t.title)}</span><span class="badge ${t.priority==="high"?"high":""}">${t.priority==="high"?"عاجلة":"عادية"}</span></div>
+ ${t.note?`<div class="muted small">${esc(t.note)}</div>`:""}<div class="action-row">${subject?`<span class="badge purple">${esc(subject.name)}</span>`:""}${t.dueDate?`<span class="badge">📅 ${esc(t.dueDate)}</span>`:""}</div>
+ ${t.subtasks.length?`<div class="subtasks"><strong class="small">خطوات المهمة (${t.subtasks.filter(x=>x.done).length}/${t.subtasks.length})</strong>${sub}</div>`:""}
+ <form class="action-row sub-add"><input aria-label="خطوة فرعية" placeholder="أضيفي خطوة صغيرة..." style="flex:1;padding:7px;font-size:11px"><button class="action main">+ خطوة</button></form>
+ <div class="task-actions"><div class="action-row">${status==="todo"?'<button class="action main" data-act="start">بدء ←</button>':status==="inprogress"?'<button class="action" data-act="back">→ للتنفيذ</button><button class="action main" data-act="done">إتمام ✓</button>':'<button class="action" data-act="reopen">إعادة فتح</button>'}</div><div class="action-row"><button class="action" data-act="edit">تعديل</button><button class="action del" data-act="delete">حذف</button></div></div>`;
+ li.querySelectorAll("[data-sub]").forEach(box=>box.addEventListener("change",()=>{t.subtasks[Number(box.dataset.sub)].done=box.checked;write(KEYS.tasks,tasks);renderTasks();}));
+ li.querySelector(".sub-add").addEventListener("submit",e=>{e.preventDefault();const input=e.currentTarget.querySelector("input"),v=input.value.trim();if(v){t.subtasks.push({title:v,done:false});write(KEYS.tasks,tasks);renderTasks();}});
+ li.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.act;if(a==="start")t.status="inprogress";if(a==="back"||a==="reopen")t.status="todo";if(a==="done"){t.status="done";unlockCheck();}if(a==="edit"){const v=prompt("عدّلي اسم المهمة:",t.title);if(v&&v.trim())t.title=v.trim();}if(a==="delete"){if(!confirm("حذف المهمة؟"))return;tasks=tasks.filter(x=>x.id!==t.id)}write(KEYS.tasks,tasks);updateHome()}));
+ list.appendChild(li);
+ });
+ });
+}
+$("addBtn").addEventListener("click",()=>{const title=$("taskInput").value.trim();if(!title){toast("اكتبي اسم المهمة أولًا");return}tasks.unshift({id:uid(),title,note:$("noteInput").value.trim(),dueDate:$("dueDateInput").value,priority:$("prioritySelect").value,status:"todo",subjectId:$("taskSubject").value,reminderAt:$("reminderAt").value,reminderSent:false,subtasks:[]});["taskInput","noteInput","dueDateInput","reminderAt"].forEach(id=>$(id).value="");write(KEYS.tasks,tasks);updateHome();toast("اتضافت المهمة بنجاح 🌷")});
+document.querySelectorAll(".filter-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;renderTasks()}));
+$("searchInput").addEventListener("input",e=>{search=e.target.value.trim().toLowerCase();renderTasks()});
+$("clearDoneBtn").addEventListener("click",()=>{if(confirm("تمسحي كل المهام المكتملة؟")){tasks=tasks.filter(t=>t.status!=="done");write(KEYS.tasks,tasks);updateHome()}});
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+b.dataset.view));if(b.dataset.view==="calendar")renderCalendar()}));
+// Weekly planner
+const days=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+$("plannerForm").addEventListener("submit",e=>{e.preventDefault();planner.push({id:uid(),title:$("planTitle").value.trim(),day:Number($("planDay").value),time:$("planTime").value,subjectId:$("planSubject").value});write(KEYS.planner,planner);e.target.reset();renderPlanner();toast("اتضاف الموعد للجدول")});
+function renderPlanner(){$("weekGrid").innerHTML=days.map((d,i)=>`<div class="day"><strong>${d}</strong>${planner.filter(p=>p.day===i).sort((a,b)=>a.time.localeCompare(b.time)).map(p=>`<div class="day-entry">${esc(p.time)} · ${esc(p.title)} <button data-remove="${p.id}" aria-label="حذف" style="border:0;background:none;color:#a76">×</button></div>`).join("")||'<span class="muted small">لا توجد مواعيد</span>'}</div>`).join("");$("weekGrid").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{planner=planner.filter(p=>p.id!==b.dataset.remove);write(KEYS.planner,planner);renderPlanner()})}
+// Subjects
+$("subjectForm").addEventListener("submit",e=>{e.preventDefault();subjects.push({id:uid(),name:$("subjectName").value.trim(),goal:Number($("subjectGoal").value)||0});write(KEYS.subjects,subjects);e.target.reset();subjectOptions();renderSubjects();toast("اتضافت المادة")});
+function renderSubjects(){const list=$("subjectList");if(!list)return;list.innerHTML=subjects.map(s=>{const related=tasks.filter(t=>t.subjectId===s.id),done=related.filter(t=>t.status==="done").length,rate=related.length?Math.round(done/related.length*100):0;return `<div class="item"><div class="row"><strong>${esc(s.name)}</strong><button class="action del" data-del="${s.id}">حذف</button></div><div class="muted small">${done} من ${related.length} مهام مكتملة ${s.goal?`· الهدف ${s.goal}`:""}</div><div class="track"><div class="fill" style="width:${rate}%"></div></div><span class="small muted">${rate}% إنجاز</span></div>`}).join("")||'<div class="empty">أضيفي أول مادة لمتابعة تقدمك فيها.</div>';list.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("حذف المادة؟")){subjects=subjects.filter(s=>s.id!==b.dataset.del);tasks.forEach(t=>{if(t.subjectId===b.dataset.del)t.subjectId=""});write(KEYS.subjects,subjects);write(KEYS.tasks,tasks);subjectOptions();renderSubjects();renderTasks()}})}
+// Habits
+$("habitDate").textContent="تسجيل عادات يوم "+today();
+$("habitForm").addEventListener("submit",e=>{e.preventDefault();habits.push({id:uid(),name:$("habitName").value.trim(),days:{}});write(KEYS.habits,habits);e.target.reset();renderHabits()});
+function renderHabits(){const list=$("habitList");list.innerHTML=habits.map(h=>`<div class="item"><div class="row"><strong>${esc(h.name)}</strong><button class="action del" data-hdel="${h.id}">حذف</button></div><label class="subtask"><input type="checkbox" data-habit="${h.id}" ${h.days[today()]?"checked":""}> أنجزت العادة اليوم</label><span class="small muted">أيام الإنجاز: ${Object.values(h.days).filter(Boolean).length}</span></div>`).join("")||'<div class="empty">ابدئي بإضافة عادة بسيطة تحبي تلتزمي بيها.</div>';list.querySelectorAll("[data-habit]").forEach(c=>c.onchange=()=>{const h=habits.find(x=>x.id===c.dataset.habit);h.days[today()]=c.checked;write(KEYS.habits,habits);renderHabits();renderAchievements()});list.querySelectorAll("[data-hdel]").forEach(b=>b.onclick=()=>{habits=habits.filter(h=>h.id!==b.dataset.hdel);write(KEYS.habits,habits);renderHabits()})}
+// Exams
+$("examForm").addEventListener("submit",e=>{e.preventDefault();exams.push({id:uid(),name:$("examName").value.trim(),date:$("examDate").value,details:$("examDetails").value.trim()});write(KEYS.exams,exams);e.target.reset();renderExams();renderCalendar();toast("اتضاف الامتحان")});
+function renderExams(){const list=$("examList");list.innerHTML=exams.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>{const n=Math.ceil((new Date(x.date+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000);return `<div class="item"><div class="row"><strong>${esc(x.name)}</strong><button class="action del" data-edel="${x.id}">حذف</button></div><strong style="font-size:24px;color:#76638F">${n<0?"انتهى الموعد":n===0?"اليوم!":"باقي "+n+" يوم"}</strong><span class="small muted">${esc(x.date)} ${x.details?"· "+esc(x.details):""}</span></div>`}).join("")||'<div class="empty">سجلي مواعيد امتحاناتك عشان تتابعي الوقت المتبقي.</div>';list.querySelectorAll("[data-edel]").forEach(b=>b.onclick=()=>{exams=exams.filter(x=>x.id!==b.dataset.edel);write(KEYS.exams,exams);renderExams();renderCalendar()})}
+// Notes
+$("noteForm").addEventListener("submit",e=>{e.preventDefault();notes.unshift({id:uid(),title:$("studyNoteTitle").value.trim(),body:$("studyNoteBody").value.trim(),subjectId:$("noteSubject").value,date:today()});write(KEYS.notes,notes);e.target.reset();renderNotes();toast("اتحفظت الملاحظة")});
+function renderNotes(){const list=$("notesList");list.innerHTML=notes.map(n=>`<article class="item"><div class="row"><strong>${esc(n.title)}</strong><button class="action del" data-ndel="${n.id}">حذف</button></div><p class="small" style="white-space:pre-wrap;margin:0">${esc(n.body)}</p><span class="muted small">${esc(n.date)}</span></article>`).join("")||'<div class="empty">ملاحظاتك وملخصاتك هتظهر هنا.</div>';list.querySelectorAll("[data-ndel]").forEach(b=>b.onclick=()=>{notes=notes.filter(n=>n.id!==b.dataset.ndel);write(KEYS.notes,notes);renderNotes()})}
+// Calendar
+$("prevMonth").onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderCalendar()};$("nextMonth").onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderCalendar()};
+function renderCalendar(){const y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),start=first.getDay(),count=new Date(y,m+1,0).getDate();$("monthLabel").textContent=first.toLocaleDateString("ar-EG",{month:"long",year:"numeric"});const cells=[];for(let i=0;i<start;i++)cells.push('<div class="cal-day muted-day"></div>');for(let d=1;d<=count;d++){const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,ts=tasks.filter(t=>t.dueDate===date),es=exams.filter(x=>x.date===date);cells.push(`<div class="cal-day ${date===today()?"today":""}"><strong>${d}</strong>${ts.map(t=>`<span class="cal-dot">${esc(t.title)}</span>`).join("")}${es.map(x=>`<span class="cal-dot" style="background:#EDF3EC">${esc(x.name)}</span>`).join("")}</div>`)}$("calendarGrid").innerHTML=cells.join("")}
+// Analytics + achievements
+function renderAnalytics(){const total=tasks.length,done=tasks.filter(t=>t.status==="done").length,rate=total?Math.round(done/total*100):0;$("aDone").textContent=done;$("aRate").textContent=rate+"%";$("aFocus").textContent=focusSessions;const vals=[["للتنفيذ",tasks.filter(t=>t.status==="todo").length],["جاري العمل",tasks.filter(t=>t.status==="inprogress").length],["مكتملة",done]],max=Math.max(1,...vals.map(x=>x[1]));$("analyticsBars").innerHTML=vals.map(([name,v])=>`<div class="bar-line"><span>${name}</span><div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%"></div></div><strong>${v}</strong></div>`).join("")}
+function renderAchievements(){const done=tasks.filter(t=>t.status==="done").length,habitDays=habits.reduce((n,h)=>n+Object.values(h.days).filter(Boolean).length,0),subDone=tasks.reduce((n,t)=>n+(t.subtasks||[]).filter(s=>s.done).length,0);const awards=[["🌱","أول خطوة","إضافة أول مهمة",tasks.length>=1],["✨","إنجاز البداية","إكمال أول مهمة",done>=1],["🌷","خمس خطوات","إكمال 5 مهام",done>=5],["📚","منظمة المواد","إضافة أول مادة",subjects.length>=1],["🌿","عادة جميلة","تسجيل عادة يومية",habitDays>=1],["🧩","خطوة بخطوة","إنجاز 3 خطوات فرعية",subDone>=3],["⏳","وقت التركيز","إنهاء جلسة تركيز",focusSessions>=1]];$("achievementList").innerHTML=awards.map(a=>`<div class="item" style="opacity:${a[3]?1:.55}"><strong style="font-size:24px">${a[0]}</strong><strong>${a[1]} ${a[3]?"✓":"🔒"}</strong><span class="small muted">${a[2]}</span></div>`).join("")}
+function unlockCheck(){renderAchievements()}
+// Extra study tools: each feature has its own storage key; existing task keys remain unchanged.
+function renderFlashcards(){const el=$("flashList");el.innerHTML=flashcards.map(c=>`<div class="flashcard" tabindex="0" data-flip="${c.id}"><div><small>اضغطي للكشف عن الإجابة</small><strong>${esc(c.flipped?c.answer:c.question)}</strong><p class="small muted">${c.flipped?"الإجابة":"السؤال"}</p><button class="action del" data-fdel="${c.id}">حذف</button></div></div>`).join("")||'<div class="empty">أضيفي أول كارت للمراجعة.</div>';el.querySelectorAll("[data-flip]").forEach(x=>x.onclick=e=>{if(e.target.closest("[data-fdel]"))return;const c=flashcards.find(z=>z.id===x.dataset.flip);c.flipped=!c.flipped;write(KEYS.flash,flashcards);renderFlashcards()});el.querySelectorAll("[data-fdel]").forEach(b=>b.onclick=()=>{flashcards=flashcards.filter(x=>x.id!==b.dataset.fdel);write(KEYS.flash,flashcards);renderFlashcards()})}
+$("flashForm").addEventListener("submit",e=>{e.preventDefault();flashcards.unshift({id:uid(),question:$("flashQ").value.trim(),answer:$("flashA").value.trim(),subjectId:$("flashSubject").value,flipped:false});write(KEYS.flash,flashcards);e.target.reset();renderFlashcards();toast("اتضاف كارت المراجعة")});
+function renderRevisions(){const el=$("revisionList");el.innerHTML=revisions.map(r=>`<div class="item"><div class="row"><strong>${esc(r.title)}</strong><button class="action del" data-rdel="${r.id}">حذف</button></div><select class="status-select" data-rstatus="${r.id}"><option value="new" ${r.status==="new"?"selected":""}>لم أبدأ</option><option value="learning" ${r.status==="learning"?"selected":""}>قيد المراجعة</option><option value="done" ${r.status==="done"?"selected":""}>تمت المراجعة</option></select><span class="badge purple">${esc(subjects.find(s=>s.id===r.subjectId)?.name||"بدون مادة")}</span></div>`).join("")||'<div class="empty">أضيفي الدروس التي تريدين مراجعتها.</div>';el.querySelectorAll("[data-rstatus]").forEach(x=>x.onchange=()=>{revisions.find(r=>r.id===x.dataset.rstatus).status=x.value;write(KEYS.revision,revisions)});el.querySelectorAll("[data-rdel]").forEach(x=>x.onclick=()=>{revisions=revisions.filter(r=>r.id!==x.dataset.rdel);write(KEYS.revision,revisions);renderRevisions()})}
+$("revisionForm").addEventListener("submit",e=>{e.preventDefault();revisions.push({id:uid(),title:$("revisionTitle").value.trim(),subjectId:$("revisionSubject").value,status:"new"});write(KEYS.revision,revisions);e.target.reset();renderRevisions()});
+$("timelineForm").addEventListener("submit",e=>{e.preventDefault();timeline.push({id:uid(),title:$("timelineTitle").value.trim(),time:$("timelineTime").value,duration:Number($("timelineDuration").value)||30,date:today()});write(KEYS.timeline,timeline);e.target.reset();renderTimeline()});
+function renderTimeline(){const list=timeline.filter(x=>x.date===today()).sort((a,b)=>a.time.localeCompare(b.time));$("timelineList").innerHTML=list.map(x=>`<div class="timeline-row"><div class="timeline-time">${esc(x.time)}</div><div class="timeline-content"><div class="row"><strong>${esc(x.title)}</strong><button class="action del" data-tldel="${x.id}">حذف</button></div><span class="muted small">${x.duration} دقيقة</span></div></div>`).join("")||'<div class="empty">جدولك لليوم فاضي. أضيفي أول جلسة مذاكرة.</div>';$("timelineList").querySelectorAll("[data-tldel]").forEach(b=>b.onclick=()=>{timeline=timeline.filter(x=>x.id!==b.dataset.tldel);write(KEYS.timeline,timeline);renderTimeline()})}
+$("gradeForm").addEventListener("submit",e=>{e.preventDefault();const score=Number($("gradeScore").value),max=Number($("gradeMax").value);if(max<=0||score<0||score>max){toast("تأكدي أن الدرجة بين صفر والدرجة النهائية");return}grades.push({id:uid(),name:$("gradeName").value.trim(),score,max});write(KEYS.grades,grades);e.target.reset();renderGrades()});
+function renderGrades(){const total=grades.reduce((a,g)=>a+g.score,0),max=grades.reduce((a,g)=>a+g.max,0);$("gradeAverage").textContent=max?(total/max*100).toFixed(1)+"%":"—";$("gradeList").innerHTML=grades.map(g=>`<div class="item" style="margin-top:9px"><div class="row"><strong>${esc(g.name)}</strong><span>${g.score} / ${g.max} (${(g.score/g.max*100).toFixed(1)}%)</span><button class="action del" data-gdel="${g.id}">حذف</button></div></div>`).join("")||'<div class="empty">سجلي أول درجة لحساب المتوسط.</div>';$("gradeList").querySelectorAll("[data-gdel]").forEach(b=>b.onclick=()=>{grades=grades.filter(g=>g.id!==b.dataset.gdel);write(KEYS.grades,grades);renderGrades()})}
+let audioCtx=null,audioSource=null,audioGain=null;
+function stopSound(){if(audioSource){try{audioSource.stop()}catch{}audioSource=null}if(audioCtx){audioCtx.close();audioCtx=null}$("soundStatus").textContent="لا يوجد صوت يعمل الآن.";document.querySelectorAll(".sound-btn").forEach(b=>b.classList.remove("active"))}
+function playSound(type){stopSound();const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx){toast("المتصفح لا يدعم تشغيل الصوت");return}audioCtx=new Ctx();const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*3,audioCtx.sampleRate),data=buffer.getChannelData(0);let last=0;for(let i=0;i<data.length;i++){const white=Math.random()*2-1;last=type==="brown"?(last+0.02*white)/1.02:last*0.96+white*0.04;data[i]=type==="noise"?white:type==="brown"?last*3:white*0.22+last*0.8}audioSource=audioCtx.createBufferSource();audioSource.buffer=buffer;audioSource.loop=true;const filter=audioCtx.createBiquadFilter();filter.type=type==="rain"?"lowpass":"lowpass";filter.frequency.value=type==="rain"?1400:type==="brown"?350:900;audioGain=audioCtx.createGain();audioGain.gain.value=.12;audioSource.connect(filter);filter.connect(audioGain);audioGain.connect(audioCtx.destination);audioSource.start();$("soundStatus").textContent="الصوت يعمل — اضغطي إيقاف عند الانتهاء.";document.querySelector(`[data-sound="${type}"]`).classList.add("active")}
+document.querySelectorAll("[data-sound]").forEach(b=>b.onclick=()=>playSound(b.dataset.sound));$("stopSoundBtn").onclick=stopSound;
+$("journalForm").addEventListener("submit",e=>{e.preventDefault();journal.unshift({id:uid(),title:$("journalTitle").value.trim(),body:$("journalBody").value.trim(),date:today()});write(KEYS.journal,journal);e.target.reset();renderJournal();toast("اتحفظت يومياتك")});
+function renderJournal(){const el=$("journalList");el.innerHTML=journal.map(j=>`<article class="item"><div class="row"><strong>${esc(j.title)}</strong><span class="muted small">${esc(j.date)}</span><button class="action del" data-jdel="${j.id}">حذف</button></div><p style="white-space:pre-wrap;margin:0">${esc(j.body)}</p></article>`).join("")||'<div class="empty">اكتبي أول تدوينة عن يوم مذاكرتك.</div>';el.querySelectorAll("[data-jdel]").forEach(b=>b.onclick=()=>{journal=journal.filter(j=>j.id!==b.dataset.jdel);write(KEYS.journal,journal);renderJournal()})}
+$("challengeForm").addEventListener("submit",e=>{e.preventDefault();challenges.push({id:uid(),title:$("challengeTitle").value.trim(),target:Number($("challengeTarget").value),progress:0,week:new Date().toISOString().slice(0,10)});write(KEYS.challenges,challenges);e.target.reset();renderChallenges()});
+function renderChallenges(){const el=$("challengeList");el.innerHTML=challenges.map(c=>`<div class="item"><div class="row"><strong>${esc(c.title)}</strong><button class="action del" data-cdel="${c.id}">حذف</button></div><div class="row"><span class="small muted">${c.progress} من ${c.target}</span><span class="badge purple">${Math.min(100,Math.round(c.progress/c.target*100))}%</span></div><div class="track"><div class="fill" style="width:${Math.min(100,c.progress/c.target*100)}%"></div></div><div class="action-row"><button class="action main" data-cadd="${c.id}">+ تقدم</button><button class="action" data-creset="${c.id}">إعادة</button></div></div>`).join("")||'<div class="empty">أنشئي تحديًا صغيرًا لهذا الأسبوع.</div>';el.querySelectorAll("[data-cadd]").forEach(b=>b.onclick=()=>{const c=challenges.find(x=>x.id===b.dataset.cadd);c.progress=Math.min(c.target,c.progress+1);write(KEYS.challenges,challenges);renderChallenges()});el.querySelectorAll("[data-creset]").forEach(b=>b.onclick=()=>{const c=challenges.find(x=>x.id===b.dataset.creset);c.progress=0;write(KEYS.challenges,challenges);renderChallenges()});el.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{challenges=challenges.filter(c=>c.id!==b.dataset.cdel);write(KEYS.challenges,challenges);renderChallenges()})}
+$("resourceForm").addEventListener("submit",e=>{e.preventDefault();const url=$("resourceUrl").value.trim();if(!/^https?:\/\//i.test(url)){toast("اكتبي رابطًا يبدأ بـ https:// أو http://");return}resources.unshift({id:uid(),title:$("resourceTitle").value.trim(),url,subjectId:$("resourceSubject").value});write(KEYS.resources,resources);e.target.reset();renderResources()});
+function renderResources(){const el=$("resourceList");el.innerHTML=resources.map(r=>`<div class="item"><div class="row"><strong>${esc(r.title)}</strong><button class="action del" data-xdel="${r.id}">حذف</button></div><span class="small muted">${esc(subjects.find(s=>s.id===r.subjectId)?.name||"بدون مادة")}</span><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">فتح المصدر ↗</a></div>`).join("")||'<div class="empty">احفظي روابط المحاضرات والملفات هنا.</div>';el.querySelectorAll("[data-xdel]").forEach(b=>b.onclick=()=>{resources=resources.filter(r=>r.id!==b.dataset.xdel);write(KEYS.resources,resources);renderResources()})}
+// Pomodoro
+let fMin=25,bMin=5,mode="focus",duration=1500,remaining=1500,timer=null;const pomoSaved=read(KEYS.pomo,{});if(pomoSaved.focus)fMin=Number(pomoSaved.focus);if(pomoSaved.break)bMin=Number(pomoSaved.break);$("customFocusInput").value=fMin;$("customBreakInput").value=bMin;
+function stop(){if(timer){clearInterval(timer);timer=null}}function show(){const mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("pomoDisplay").textContent=mm+":"+ss}
+function switchMode(m){stop();mode=m;duration=(m==="focus"?fMin:bMin)*60;remaining=duration;$("focusModeBtn").classList.toggle("active",m==="focus");$("breakModeBtn").classList.toggle("active",m==="break");show()}
+$("focusModeBtn").onclick=()=>switchMode("focus");$("breakModeBtn").onclick=()=>switchMode("break");
+$("pomoStartBtn").onclick=()=>{if(timer)return;if(remaining<=0)remaining=duration;timer=setInterval(()=>{if(remaining>0){remaining--;show()}else{stop();if(mode==="focus"){focusSessions++;write(KEYS.focus,focusSessions);renderAnalytics();renderAchievements()}toast(mode==="focus"?"انتهت جلسة التركيز! خدي استراحة 🌷":"انتهت الاستراحة، ارجعي براحتك")}},1000)};
+$("pomoPauseBtn").onclick=stop;$("pomoResetBtn").onclick=()=>{stop();remaining=duration;show()};
+$("applyCustomPomoBtn").onclick=()=>{const f=Number($("customFocusInput").value),b=Number($("customBreakInput").value);if(!Number.isInteger(f)||f<1||f>180||!Number.isInteger(b)||b<1||b>60){toast("راجعي مدة التركيز والاستراحة");return}fMin=f;bMin=b;write(KEYS.pomo,{focus:fMin,break:bMin});switchMode(mode);toast("اتحفظت المدة")};
+// Browser reminders: work while this page is open; browser permission is optional.
+async function enableReminders(){if(!("Notification"in window)){toast("المتصفح لا يدعم إشعارات التنبيه");return}const permission=await Notification.requestPermission();toast(permission==="granted"?"تم تفعيل إشعارات التذكير":"لم يتم السماح بالإشعارات")}
+$("reminderAt").addEventListener("focus",()=>{if("Notification"in window&&Notification.permission==="default")enableReminders()});
+setInterval(()=>{const now=Date.now();tasks.forEach(t=>{if(t.reminderAt&&!t.reminderSent&&new Date(t.reminderAt).getTime()<=now){t.reminderSent=true;write(KEYS.tasks,tasks);toast("تذكير بمهمتك: "+t.title);if("Notification"in window&&Notification.permission==="granted")new Notification("موعد المهمة",{body:t.title})}})},30000);
+// Backup all planner data while retaining backward compatibility with old task-array imports.
+$("exportBtn").onclick=()=>{const data={version:3,tasks,planner,subjects,habits,exams,notes,focusSessions,pomodoro:{focus:fMin,break:bMin},flashcards,revisions,timeline,grades,journal,challenges,resources};const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="soft-focus-planner-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{const file=e.target.files?.[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)){tasks=d}else if(d&&Array.isArray(d.tasks)){tasks=d.tasks;planner=Array.isArray(d.planner)?d.planner:planner;subjects=Array.isArray(d.subjects)?d.subjects:subjects;habits=Array.isArray(d.habits)?d.habits:habits;exams=Array.isArray(d.exams)?d.exams:exams;notes=Array.isArray(d.notes)?d.notes:notes;flashcards=Array.isArray(d.flashcards)?d.flashcards:flashcards;revisions=Array.isArray(d.revisions)?d.revisions:revisions;timeline=Array.isArray(d.timeline)?d.timeline:timeline;grades=Array.isArray(d.grades)?d.grades:grades;journal=Array.isArray(d.journal)?d.journal:journal;challenges=Array.isArray(d.challenges)?d.challenges:challenges;resources=Array.isArray(d.resources)?d.resources:resources;focusSessions=Number(d.focusSessions)||0;if(d.pomodoro){fMin=Number(d.pomodoro.focus)||25;bMin=Number(d.pomodoro.break)||5}}else throw Error("bad");saveAll();subjectOptions();updateHome();renderPlanner();renderHabits();renderExams();renderNotes();renderCalendar();renderFlashcards();renderRevisions();renderTimeline();renderGrades();renderJournal();renderChallenges();renderResources();toast("تم استيراد النسخة بنجاح")}catch{toast("ملف النسخة غير صالح")}};r.readAsText(file);e.target.value=""};
+// Initial render
+subjectOptions();updateHome();renderPlanner();renderHabits();renderExams();renderNotes();renderCalendar();renderAnalytics();renderAchievements();renderFlashcards();renderRevisions();renderTimeline();renderGrades();renderJournal();renderChallenges();renderResources();show();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
