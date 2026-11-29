@@ -113,16 +113,22 @@
       margin-bottom: 14px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
       display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pomo-top-row {
+      display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .pomo-info {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -147,7 +153,7 @@
       border: 1px solid var(--border-subtle);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 11px;
       font-size: 12.5px;
       font-weight: 600;
@@ -194,6 +200,60 @@
     .pomo-reset {
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
+    }
+
+    .pomo-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .custom-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(12, 10, 24, 0.7);
+      border: 1px solid rgba(167, 139, 250, 0.18);
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .custom-field input[type="number"] {
+      width: 56px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      background: rgba(20, 18, 36, 0.95);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .custom-field input[type="number"]:focus {
+      border-color: var(--accent-violet);
+    }
+
+    .apply-time-btn {
+      background: rgba(163, 230, 53, 0.16);
+      color: var(--accent-lime);
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .apply-time-btn:hover {
+      opacity: 0.9;
     }
 
     /* Stats Cards */
@@ -649,11 +709,8 @@
       #addBtn {
         margin-right: auto;
       }
-      .pomodoro-card {
-        justify-content: center;
-        text-align: center;
-      }
-      .pomo-info {
+      .pomo-top-row,
+      .pomo-custom-row {
         justify-content: center;
       }
     }
@@ -675,17 +732,33 @@
     </header>
 
     <section class="pomodoro-card" aria-label="مؤقت التركيز">
-      <div class="pomo-info">
-        <span id="pomoDisplay" class="pomo-clock">25:00</span>
-        <div class="pomo-modes">
-          <button type="button" id="focusModeBtn" class="mode-pill active">تركيز 25د</button>
-          <button type="button" id="breakModeBtn" class="mode-pill">راحة 5د</button>
+      <div class="pomo-top-row">
+        <div class="pomo-info">
+          <span id="pomoDisplay" class="pomo-clock">25:00</span>
+          <div class="pomo-modes">
+            <button type="button" id="focusModeBtn" class="mode-pill active">تركيز</button>
+            <button type="button" id="breakModeBtn" class="mode-pill">بريك</button>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button type="button" id="pomoStartBtn" class="pomo-btn pomo-start">بدء</button>
+          <button type="button" id="pomoPauseBtn" class="pomo-btn pomo-pause">إيقاف</button>
+          <button type="button" id="pomoResetBtn" class="pomo-btn pomo-reset">إعادة</button>
         </div>
       </div>
-      <div class="pomo-controls">
-        <button type="button" id="pomoStartBtn" class="pomo-btn pomo-start">بدء</button>
-        <button type="button" id="pomoPauseBtn" class="pomo-btn pomo-pause">إيقاف</button>
-        <button type="button" id="pomoResetBtn" class="pomo-btn pomo-reset">إعادة</button>
+
+      <div class="pomo-custom-row">
+        <label class="custom-field">
+          <span>مدة التركيز:</span>
+          <input type="number" id="customFocusInput" min="1" max="180" value="25" />
+          <span>د</span>
+        </label>
+        <label class="custom-field">
+          <span>مدة البريك:</span>
+          <input type="number" id="customBreakInput" min="1" max="60" value="5" />
+          <span>د</span>
+        </label>
+        <button type="button" id="applyCustomPomoBtn" class="apply-time-btn">تطبيق المدة</button>
       </div>
     </section>
 
@@ -769,6 +842,7 @@
   <script>
     (function () {
       const STORAGE_KEY = "neonFocusBoardTasks_v1";
+      const POMO_KEY = "neonFocusBoardPomo_v1";
 
       const taskInput = document.getElementById("taskInput");
       const noteInput = document.getElementById("noteInput");
@@ -1135,17 +1209,38 @@
         });
       }
 
-      /* Pomodoro Timer */
+      /* Custom Pomodoro Timer */
       const pomoDisplay = document.getElementById("pomoDisplay");
       const focusModeBtn = document.getElementById("focusModeBtn");
       const breakModeBtn = document.getElementById("breakModeBtn");
       const pomoStartBtn = document.getElementById("pomoStartBtn");
       const pomoPauseBtn = document.getElementById("pomoPauseBtn");
       const pomoResetBtn = document.getElementById("pomoResetBtn");
+      const customFocusInput = document.getElementById("customFocusInput");
+      const customBreakInput = document.getElementById("customBreakInput");
+      const applyCustomPomoBtn = document.getElementById("applyCustomPomoBtn");
 
-      let pomoDuration = 25 * 60;
+      let focusMinutes = 25;
+      let breakMinutes = 5;
+
+      try {
+        const savedPomo = JSON.parse(localStorage.getItem(POMO_KEY) || "{}");
+        if (savedPomo.focus && savedPomo.focus >= 1) focusMinutes = Number(savedPomo.focus);
+        if (savedPomo.break && savedPomo.break >= 1) breakMinutes = Number(savedPomo.break);
+      } catch (e) {}
+
+      if (customFocusInput) customFocusInput.value = focusMinutes;
+      if (customBreakInput) customBreakInput.value = breakMinutes;
+
+      let currentMode = "focus";
+      let pomoDuration = focusMinutes * 60;
       let pomoRemaining = pomoDuration;
       let pomoInterval = null;
+
+      function updateModeLabels() {
+        if (focusModeBtn) focusModeBtn.textContent = "تركيز (" + focusMinutes + "د)";
+        if (breakModeBtn) breakModeBtn.textContent = "بريك (" + breakMinutes + "د)";
+      }
 
       function updatePomoUI() {
         const mins = String(Math.floor(pomoRemaining / 60)).padStart(2, "0");
@@ -1160,27 +1255,66 @@
         }
       }
 
+      function switchMode(mode) {
+        stopPomo();
+        currentMode = mode;
+        if (mode === "focus") {
+          if (focusModeBtn) focusModeBtn.classList.add("active");
+          if (breakModeBtn) breakModeBtn.classList.remove("active");
+          pomoDuration = focusMinutes * 60;
+        } else {
+          if (breakModeBtn) breakModeBtn.classList.add("active");
+          if (focusModeBtn) focusModeBtn.classList.remove("active");
+          pomoDuration = breakMinutes * 60;
+        }
+        pomoRemaining = pomoDuration;
+        updatePomoUI();
+      }
+
+      function applyCustomTimes() {
+        const fVal = customFocusInput ? parseInt(customFocusInput.value, 10) : 25;
+        const bVal = customBreakInput ? parseInt(customBreakInput.value, 10) : 5;
+
+        focusMinutes = (!isNaN(fVal) && fVal >= 1 && fVal <= 180) ? fVal : 25;
+        breakMinutes = (!isNaN(bVal) && bVal >= 1 && bVal <= 60) ? bVal : 5;
+
+        if (customFocusInput) customFocusInput.value = focusMinutes;
+        if (customBreakInput) customBreakInput.value = breakMinutes;
+
+        try {
+          localStorage.setItem(POMO_KEY, JSON.stringify({ focus: focusMinutes, break: breakMinutes }));
+        } catch (e) {}
+
+        updateModeLabels();
+        switchMode(currentMode);
+      }
+
       if (focusModeBtn) {
         focusModeBtn.addEventListener("click", function () {
-          stopPomo();
-          focusModeBtn.classList.add("active");
-          if (breakModeBtn) breakModeBtn.classList.remove("active");
-          pomoDuration = 25 * 60;
-          pomoRemaining = pomoDuration;
-          updatePomoUI();
+          switchMode("focus");
         });
       }
 
       if (breakModeBtn) {
         breakModeBtn.addEventListener("click", function () {
-          stopPomo();
-          breakModeBtn.classList.add("active");
-          if (focusModeBtn) focusModeBtn.classList.remove("active");
-          pomoDuration = 5 * 60;
-          pomoRemaining = pomoDuration;
-          updatePomoUI();
+          switchMode("break");
         });
       }
+
+      if (applyCustomPomoBtn) {
+        applyCustomPomoBtn.addEventListener("click", applyCustomTimes);
+      }
+
+      [customFocusInput, customBreakInput].forEach((el) => {
+        if (el) {
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              applyCustomTimes();
+            }
+          });
+        }
+      });
 
       if (pomoStartBtn) {
         pomoStartBtn.addEventListener("click", function () {
@@ -1191,7 +1325,7 @@
               updatePomoUI();
             } else {
               stopPomo();
-              alert("انتهى الوقت! خدي نفس وكمّلي إنجازك.");
+              alert(currentMode === "focus" ? "خلص وقت التركيز! خدي البريك بتاعك 🎉" : "خلص البريك! جاهزة نرجع نكمل؟");
             }
           }, 1000);
         });
@@ -1209,6 +1343,7 @@
         });
       }
 
+      updateModeLabels();
       updatePomoUI();
       renderBoard();
     })();
