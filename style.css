@@ -1,12 +1,196 @@
-* {
-  box-sizing: border-box;
-  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-}
+
+/* ===== SOFT FOCUS DESIGN ===== */
 
 :root {
-  --bg-dark: #090814;
-  --bg-gradient: radial-gradient(circle at 85% 5%, rgba(139, 92, 246, 0.24), transparent 45%),
-                 radial-gradient(circle at 15% 85%, rgba(236, 72, 153, 0.16), transparent 45%),
-                 #090814;
-  --card-bg: rgba(20, 17, 38, 0.88);
-  --card-elev
+  --bg-dark: #F7F5FA;
+  --bg-gradient: #F7F5FA;
+  --card-bg: #FFFFFF;
+  --card-elevated: #F8F6FB;
+  --border-subtle: #EAE5F0;
+
+  --text-main: #51465F;
+  --text-muted: #92899D;
+
+  --accent-violet: #9883B9;
+  --accent-pink: #C5A9D9;
+  --accent-lime: #9BB29A;
+  --accent-amber: #D9BFA2;
+  --accent-cyan: #A8B9C9;
+}
+
+body {
+  background: #F7F5FA;
+  color: var(--text-main);
+  padding: 24px 16px 40px;
+}
+
+.top-header h1 {
+  background: none;
+  color: #574968;
+  -webkit-text-fill-color: #574968;
+  font-size: 25px;
+}
+
+.pomodoro-card,
+.stat-card,
+.progress-card,
+.add-task-card,
+.column {
+  background: #FFFFFF;
+  border: 1px solid #ECE7F1;
+  box-shadow: 0 3px 14px rgba(75, 60, 95, 0.045);
+  border-radius: 20px;
+}
+
+.pomo-clock {
+  background: #F0EBF5;
+  color: #594A6D;
+  border: none;
+}
+
+.pomo-start,
+#addBtn {
+  background: #9883B9;
+  color: white;
+  box-shadow: none;
+}
+
+.pomo-pause {
+  background: #F7F0E6;
+  color: #927B5C;
+  border: none;
+}
+
+.pomo-reset,
+.backup-btn,
+.filter-btn {
+  background: #F4F0F7;
+  color: #766887;
+  border: 1px solid #EAE4EF;
+}
+
+.mode-pill.active,
+.filter-btn.active {
+  background: #E9E2F0;
+  color: #69577E;
+  border-color: #D8CBE5;
+}
+
+.stat-value {
+  color: #68577C;
+}
+
+.progress-percent {
+  color: #829B82;
+}
+
+.progress-track {
+  background: #EEEAF2;
+}
+
+.progress-fill {
+  background: #A997C5;
+}
+
+.column-header h2 {
+  color: #574968;
+}
+
+.column {
+  box-shadow: 0 3px 14px rgba(75, 60, 95, 0.045);
+}
+
+.task-card {
+  background: #FAF8FC;
+  border: 1px solid #EEE9F3;
+  box-shadow: none;
+}
+
+.task-title {
+  color: #51465F;
+}
+
+.task-note-text {
+  background: #F1EDF5;
+}
+
+.task-date-tag {
+  color: #88749F;
+}
+
+.badge-high {
+  background: #F8E9EF;
+  color: #A96E85;
+  border: none;
+}
+
+.badge-normal {
+  background: #EAF0F5;
+  color: #71899C;
+  border: none;
+}
+
+.btn-move {
+  background: #EAE3F1;
+  color: #705C87;
+}
+
+.btn-edit {
+  background: #F0EDF3;
+  color: #766C81;
+}
+
+.btn-delete {
+  background: #F9EAEC;
+  color: #B27680;
+}
+
+.input-group input,
+.input-group select {
+  background: #FAF8FC;
+  color: #51465F;
+  border: 1px solid #E9E3EF;
+}
+
+.input-group input::placeholder {
+  color: #A49BAB;
+}
+
+.status-badge {
+  background: #EDF3EC;
+  color: #81977D;
+  border: none;
+}
+
+.dot-todo,
+.dot-progress,
+.dot-done {
+  box-shadow: none;
+}
+
+.dot-todo { background: #C5A9D9; }
+.dot-progress { background: #D9BFA2; }
+.dot-done { background: #9BB29A; }
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .top-header {
+    align-items: flex-start;
+  }
+}
