@@ -112,4 +112,1106 @@
       padding: 16px 20px;
       margin-bottom: 14px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
-      display
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pomo-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pomo-clock {
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      background: rgba(12, 10, 24, 0.85);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      padding: 6px 16px;
+      border-radius: 14px;
+      letter-spacing: 1px;
+    }
+
+    .pomo-modes {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mode-pill {
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-pill.active {
+      background: rgba(139, 92, 246, 0.22);
+      color: #ddd6fe;
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    .pomo-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pomo-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .pomo-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pomo-start {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+    }
+
+    .pomo-pause {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pomo-reset {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .stat-label {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .progress-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .progress-percent {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-lime);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899, #a3e635);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Add Task Card */
+    .add-task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input-group input[type="text"],
+    .input-group input[type="date"] {
+      flex: 1;
+      min-width: 170px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(167, 139, 250, 0.22);
+      background: rgba(12, 10, 24, 0.85);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-group input[type="date"] {
+      flex: 0 1 170px;
+      color-scheme: dark;
+    }
+
+    .input-group input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent-violet);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+    }
+
+    .input-group select {
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(167, 139, 250, 0.22);
+      background: rgba(12, 10, 24, 0.9);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    #addBtn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    #addBtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+    }
+
+    #addBtn:active {
+      transform: scale(0.97);
+    }
+
+    /* Filter & Toolbar */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(139, 92, 246, 0.5);
+      color: #ffffff;
+    }
+
+    .clear-done-btn {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fda4af;
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .clear-done-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Kanban Columns */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .column {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .column.drag-over {
+      border-color: var(--accent-violet);
+      background: rgba(34, 29, 64, 0.96);
+    }
+
+    .column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .column-header h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-todo {
+      background: var(--accent-pink);
+      box-shadow: 0 0 8px var(--accent-pink);
+    }
+
+    .dot-progress {
+      background: var(--accent-amber);
+      box-shadow: 0 0 8px var(--accent-amber);
+    }
+
+    .dot-done {
+      background: var(--accent-lime);
+      box-shadow: 0 0 8px var(--accent-lime);
+    }
+
+    .col-count {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      min-width: 28px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      border-radius: 999px;
+    }
+
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 8px;
+    }
+
+    .task-list:not(:empty) {
+      margin-top: 14px;
+    }
+
+    .task-card {
+      background: var(--card-elevated);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: grab;
+      transition: transform 0.18s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .task-card:active {
+      cursor: grabbing;
+    }
+
+    .task-card.dragging {
+      opacity: 0.45;
+    }
+
+    .task-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.38);
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .task-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .column[data-status="done"] .task-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .task-note-text {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 5px 9px;
+      border-radius: 8px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .task-date-tag {
+      color: #c4b5fd;
+      font-weight: 500;
+    }
+
+    .priority-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .badge-high {
+      background: rgba(236, 72, 153, 0.18);
+      color: #f9a8d4;
+      border: 1px solid rgba(236, 72, 153, 0.35);
+    }
+
+    .badge-normal {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .task-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .move-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-move {
+      background: rgba(139, 92, 246, 0.22);
+      color: #ddd6fe;
+    }
+
+    .btn-edit {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .btn-delete {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-header h1 {
+        font-size: 23px;
+      }
+      #addBtn {
+        margin-right: auto;
+      }
+      .pomodoro-card {
+        justify-content: center;
+        text-align: center;
+      }
+      .pomo-info {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="top-header">
+      <div>
+        <h1>نظّم يومك بتركيز</h1>
+        <p class="subtitle">خطوة ورا خطوة... خلي إنجازك واضح قدام عينك</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="exportBtn" class="backup-btn" title="حفظ نسخة احتياطية">تصدير</button>
+        <button type="button" id="importBtn" class="backup-btn" title="استرجاع نسخة احتياطية">استيراد</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
+        <span class="status-badge">● وضع التركيز</span>
+      </div>
+    </header>
+
+    <section class="pomodoro-card" aria-label="مؤقت التركيز">
+      <div class="pomo-info">
+        <span id="pomoDisplay" class="pomo-clock">25:00</span>
+        <div class="pomo-modes">
+          <button type="button" id="focusModeBtn" class="mode-pill active">تركيز 25د</button>
+          <button type="button" id="breakModeBtn" class="mode-pill">راحة 5د</button>
+        </div>
+      </div>
+      <div class="pomo-controls">
+        <button type="button" id="pomoStartBtn" class="pomo-btn pomo-start">بدء</button>
+        <button type="button" id="pomoPauseBtn" class="pomo-btn pomo-pause">إيقاف</button>
+        <button type="button" id="pomoResetBtn" class="pomo-btn pomo-reset">إعادة</button>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="إحصائيات المهام">
+      <div class="stat-card">
+        <span class="stat-label">إجمالي المهام</span>
+        <strong id="totalCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">قيد التنفيذ</span>
+        <strong id="progressCount" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">مكتملة</span>
+        <strong id="doneCount" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <section class="progress-card" aria-label="تقدم اليوم">
+      <div class="progress-header">
+        <span class="progress-title">تقدم اليوم</span>
+        <strong id="progressPercent" class="progress-percent">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="progressMotivation" class="progress-note">ابدئي بإضافة أول مهمة عشان تشوفي تقدمك النهاردة.</p>
+    </section>
+
+    <section class="add-task-card" aria-label="إضافة مهمة جديدة">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="اكتبي مهمة جديدة هنا..." autocomplete="off" />
+        <select id="prioritySelect" aria-label="أولوية المهمة">
+          <option value="normal">عادية</option>
+          <option value="high">عاجلة</option>
+        </select>
+        <button type="button" id="addBtn">+ إضافة</button>
+      </div>
+      <div class="input-group">
+        <input type="text" id="noteInput" placeholder="ملاحظة قصيرة أو تفاصيل (اختياري)..." autocomplete="off" />
+        <input type="date" id="dueDateInput" aria-label="تاريخ الاستحقاق" />
+      </div>
+    </section>
+
+    <div class="toolbar-row">
+      <div class="filter-pills" role="group" aria-label="فلترة المهام">
+        <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+        <button type="button" class="filter-btn" data-filter="high">العاجلة فقط</button>
+        <button type="button" class="filter-btn" data-filter="normal">العادية فقط</button>
+      </div>
+      <button type="button" id="clearDoneBtn" class="clear-done-btn">مسح المكتمل</button>
+    </div>
+
+    <main class="board-grid" aria-label="أعمدة المهام">
+      <section class="column" data-status="todo">
+        <div class="column-header">
+          <h2><span class="dot dot-todo"></span> للتنفيذ</h2>
+          <span id="todoBadge" class="col-count">0</span>
+        </div>
+        <ul id="todoList" class="task-list"></ul>
+      </section>
+
+      <section class="column" data-status="inprogress">
+        <div class="column-header">
+          <h2><span class="dot dot-progress"></span> جاري العمل</h2>
+          <span id="inprogressBadge" class="col-count">0</span>
+        </div>
+        <ul id="inprogressList" class="task-list"></ul>
+      </section>
+
+      <section class="column" data-status="done">
+        <div class="column-header">
+          <h2><span class="dot dot-done"></span> مكتمل</h2>
+          <span id="doneBadge" class="col-count">0</span>
+        </div>
+        <ul id="doneList" class="task-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "neonFocusBoardTasks_v1";
+
+      const taskInput = document.getElementById("taskInput");
+      const noteInput = document.getElementById("noteInput");
+      const dueDateInput = document.getElementById("dueDateInput");
+      const prioritySelect = document.getElementById("prioritySelect");
+      const addBtn = document.getElementById("addBtn");
+
+      const todoList = document.getElementById("todoList");
+      const inprogressList = document.getElementById("inprogressList");
+      const doneList = document.getElementById("doneList");
+
+      const totalCountEl = document.getElementById("totalCount");
+      const progressCountEl = document.getElementById("progressCount");
+      const doneCountEl = document.getElementById("doneCount");
+
+      const todoBadge = document.getElementById("todoBadge");
+      const inprogressBadge = document.getElementById("inprogressBadge");
+      const doneBadge = document.getElementById("doneBadge");
+
+      const progressPercentEl = document.getElementById("progressPercent");
+      const progressFillEl = document.getElementById("progressFill");
+      const progressNoteEl = document.getElementById("progressMotivation");
+
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const clearDoneBtn = document.getElementById("clearDoneBtn");
+      const exportBtn = document.getElementById("exportBtn");
+      const importBtn = document.getElementById("importBtn");
+      const importFile = document.getElementById("importFile");
+
+      let currentFilter = "all";
+      let draggedTaskId = null;
+
+      let tasks = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        tasks = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        tasks = [];
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+        } catch (e) {}
+      }
+
+      function updateStats() {
+        const total = tasks.length;
+        const active = tasks.filter((t) => t.status === "inprogress").length;
+        const done = tasks.filter((t) => t.status === "done").length;
+        const todo = tasks.filter((t) => t.status === "todo").length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        if (totalCountEl) totalCountEl.textContent = total;
+        if (progressCountEl) progressCountEl.textContent = active;
+        if (doneCountEl) doneCountEl.textContent = done;
+
+        if (todoBadge) todoBadge.textContent = todo;
+        if (inprogressBadge) inprogressBadge.textContent = active;
+        if (doneBadge) doneBadge.textContent = done;
+
+        if (progressPercentEl) progressPercentEl.textContent = pct + "%";
+        if (progressFillEl) progressFillEl.style.width = pct + "%";
+
+        if (progressNoteEl) {
+          if (total === 0) {
+            progressNoteEl.textContent = "ابدئي بإضافة أول مهمة عشان تشوفي تقدمك النهاردة.";
+          } else if (pct === 100) {
+            progressNoteEl.textContent = "عاش جداً! خلصتي كل مهامك بنجاح 🎉";
+          } else if (pct >= 50) {
+            progressNoteEl.textContent = "ماشية ممتاز! فاضلك خطوات بسيطة وتقفلي اليوم.";
+          } else {
+            progressNoteEl.textContent = "بداية قوية، ركزي على مهمة واحدة وكمّلي.";
+          }
+        }
+      }
+
+      function getFilteredTasks(status) {
+        return tasks.filter((t) => {
+          if (t.status !== status) return false;
+          if (currentFilter === "all") return true;
+          return t.priority === currentFilter;
+        });
+      }
+
+      function renderColumn(listEl, items) {
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        items.forEach((task) => {
+          const li = document.createElement("li");
+          li.className = "task-card";
+          li.draggable = true;
+          li.dataset.id = task.id;
+
+          li.addEventListener("dragstart", function () {
+            draggedTaskId = task.id;
+            li.classList.add("dragging");
+          });
+
+          li.addEventListener("dragend", function () {
+            draggedTaskId = null;
+            li.classList.remove("dragging");
+          });
+
+          const top = document.createElement("div");
+          top.className = "task-top";
+
+          const title = document.createElement("span");
+          title.className = "task-title";
+          title.textContent = task.title;
+
+          const badge = document.createElement("span");
+          badge.className =
+            "priority-badge " + (task.priority === "high" ? "badge-high" : "badge-normal");
+          badge.textContent = task.priority === "high" ? "عاجلة" : "عادية";
+
+          top.appendChild(title);
+          top.appendChild(badge);
+          li.appendChild(top);
+
+          if (task.note || task.dueDate) {
+            const meta = document.createElement("div");
+            meta.className = "task-meta";
+
+            if (task.note) {
+              const noteEl = document.createElement("div");
+              noteEl.className = "task-note-text";
+              noteEl.textContent = task.note;
+              meta.appendChild(noteEl);
+            }
+
+            if (task.dueDate) {
+              const dateEl = document.createElement("span");
+              dateEl.className = "task-date-tag";
+              dateEl.textContent = "📅 الموعد: " + task.dueDate;
+              meta.appendChild(dateEl);
+            }
+
+            li.appendChild(meta);
+          }
+
+          const actions = document.createElement("div");
+          actions.className = "task-actions";
+
+          const moveBox = document.createElement("div");
+          moveBox.className = "move-btns";
+
+          if (task.status === "todo") {
+            const startBtn = document.createElement("button");
+            startBtn.type = "button";
+            startBtn.className = "action-btn btn-move";
+            startBtn.textContent = "بدء ←";
+            startBtn.onclick = function () {
+              task.status = "inprogress";
+              saveTasks();
+              renderBoard();
+            };
+            moveBox.appendChild(startBtn);
+          } else if (task.status === "inprogress") {
+            const backBtn = document.createElement("button");
+            backBtn.type = "button";
+            backBtn.className = "action-btn btn-edit";
+            backBtn.textContent = "→ للتنفيذ";
+            backBtn.onclick = function () {
+              task.status = "todo";
+              saveTasks();
+              renderBoard();
+            };
+
+            const finishBtn = document.createElement("button");
+            finishBtn.type = "button";
+            finishBtn.className = "action-btn btn-move";
+            finishBtn.textContent = "إتمام ✓";
+            finishBtn.onclick = function () {
+              task.status = "done";
+              saveTasks();
+              renderBoard();
+            };
+
+            moveBox.appendChild(backBtn);
+            moveBox.appendChild(finishBtn);
+          } else {
+            const reopenBtn = document.createElement("button");
+            reopenBtn.type = "button";
+            reopenBtn.className = "action-btn btn-edit";
+            reopenBtn.textContent = "إعادة فتح";
+            reopenBtn.onclick = function () {
+              task.status = "todo";
+              saveTasks();
+              renderBoard();
+            };
+            moveBox.appendChild(reopenBtn);
+          }
+
+          const sideBox = document.createElement("div");
+          sideBox.className = "move-btns";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "action-btn btn-edit";
+          editBtn.textContent = "تعديل";
+          editBtn.onclick = function () {
+            const nextTitle = prompt("عدّلي نص المهمة:", task.title);
+            if (nextTitle !== null && nextTitle.trim()) {
+              task.title = nextTitle.trim();
+              const nextNote = prompt("عدّلي الملاحظة (اتركيها فارغة للمسح):", task.note || "");
+              if (nextNote !== null) {
+                task.note = nextNote.trim();
+              }
+              saveTasks();
+              renderBoard();
+            }
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "action-btn btn-delete";
+          delBtn.textContent = "حذف";
+          delBtn.onclick = function () {
+            tasks = tasks.filter((t) => t.id !== task.id);
+            saveTasks();
+            renderBoard();
+          };
+
+          sideBox.appendChild(editBtn);
+          sideBox.appendChild(delBtn);
+
+          actions.appendChild(moveBox);
+          actions.appendChild(sideBox);
+
+          li.appendChild(actions);
+          listEl.appendChild(li);
+        });
+      }
+
+      function renderBoard() {
+        renderColumn(todoList, getFilteredTasks("todo"));
+        renderColumn(inprogressList, getFilteredTasks("inprogress"));
+        renderColumn(doneList, getFilteredTasks("done"));
+        updateStats();
+      }
+
+      function addNewTask() {
+        if (!taskInput) return;
+        const text = taskInput.value.trim();
+        if (!text) return;
+
+        tasks.unshift({
+          id: String(Date.now()) + "_" + Math.random().toString(16).slice(2),
+          title: text,
+          note: noteInput ? noteInput.value.trim() : "",
+          dueDate: dueDateInput ? dueDateInput.value : "",
+          priority: prioritySelect ? prioritySelect.value : "normal",
+          status: "todo"
+        });
+
+        taskInput.value = "";
+        if (noteInput) noteInput.value = "";
+        if (dueDateInput) dueDateInput.value = "";
+        saveTasks();
+        renderBoard();
+      }
+
+      if (addBtn) addBtn.addEventListener("click", addNewTask);
+
+      [taskInput, noteInput].forEach((inputEl) => {
+        if (inputEl) {
+          inputEl.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              addNewTask();
+            }
+          });
+        }
+      });
+
+      /* Filters */
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter || "all";
+          renderBoard();
+        });
+      });
+
+      /* Clear Completed */
+      if (clearDoneBtn) {
+        clearDoneBtn.addEventListener("click", function () {
+          const hasDone = tasks.some((t) => t.status === "done");
+          if (!hasDone) return;
+          if (confirm("هل تريدين مسح كل المهام المكتملة؟")) {
+            tasks = tasks.filter((t) => t.status !== "done");
+            saveTasks();
+            renderBoard();
+          }
+        });
+      }
+
+      /* Drag & Drop on Columns */
+      document.querySelectorAll(".column").forEach((col) => {
+        col.addEventListener("dragover", function (e) {
+          e.preventDefault();
+          col.classList.add("drag-over");
+        });
+
+        col.addEventListener("dragleave", function () {
+          col.classList.remove("drag-over");
+        });
+
+        col.addEventListener("drop", function (e) {
+          e.preventDefault();
+          col.classList.remove("drag-over");
+          if (!draggedTaskId) return;
+          const targetStatus = col.dataset.status;
+          const item = tasks.find((t) => t.id === draggedTaskId);
+          if (item && targetStatus && item.status !== targetStatus) {
+            item.status = targetStatus;
+            saveTasks();
+            renderBoard();
+          }
+        });
+      });
+
+      /* Export / Import JSON */
+      if (exportBtn) {
+        exportBtn.addEventListener("click", function () {
+          const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "daily-tasks-backup.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      if (importBtn && importFile) {
+        importBtn.addEventListener("click", function () {
+          importFile.click();
+        });
+
+        importFile.addEventListener("change", function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            try {
+              const imported = JSON.parse(evt.target.result);
+              if (Array.isArray(imported)) {
+                tasks = imported;
+                saveTasks();
+                renderBoard();
+                alert("تم استيراد المهام بنجاح!");
+              }
+            } catch (err) {
+              alert("ملف غير صالح.");
+            }
+          };
+          reader.readAsText(file);
+          importFile.value = "";
+        });
+      }
+
+      /* Pomodoro Timer */
+      const pomoDisplay = document.getElementById("pomoDisplay");
+      const focusModeBtn = document.getElementById("focusModeBtn");
+      const breakModeBtn = document.getElementById("breakModeBtn");
+      const pomoStartBtn = document.getElementById("pomoStartBtn");
+      const pomoPauseBtn = document.getElementById("pomoPauseBtn");
+      const pomoResetBtn = document.getElementById("pomoResetBtn");
+
+      let pomoDuration = 25 * 60;
+      let pomoRemaining = pomoDuration;
+      let pomoInterval = null;
+
+      function updatePomoUI() {
+        const mins = String(Math.floor(pomoRemaining / 60)).padStart(2, "0");
+        const secs = String(pomoRemaining % 60).padStart(2, "0");
+        if (pomoDisplay) pomoDisplay.textContent = mins + ":" + secs;
+      }
+
+      function stopPomo() {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+        }
+      }
+
+      if (focusModeBtn) {
+        focusModeBtn.addEventListener("click", function () {
+          stopPomo();
+          focusModeBtn.classList.add("active");
+          if (breakModeBtn) breakModeBtn.classList.remove("active");
+          pomoDuration = 25 * 60;
+          pomoRemaining = pomoDuration;
+          updatePomoUI();
+        });
+      }
+
+      if (breakModeBtn) {
+        breakModeBtn.addEventListener("click", function () {
+          stopPomo();
+          breakModeBtn.classList.add("active");
+          if (focusModeBtn) focusModeBtn.classList.remove("active");
+          pomoDuration = 5 * 60;
+          pomoRemaining = pomoDuration;
+          updatePomoUI();
+        });
+      }
+
+      if (pomoStartBtn) {
+        pomoStartBtn.addEventListener("click", function () {
+          if (pomoInterval) return;
+          pomoInterval = setInterval(function () {
+            if (pomoRemaining > 0) {
+              pomoRemaining--;
+              updatePomoUI();
+            } else {
+              stopPomo();
+              alert("انتهى الوقت! خدي نفس وكمّلي إنجازك.");
+            }
+          }, 1000);
+        });
+      }
+
+      if (pomoPauseBtn) {
+        pomoPauseBtn.addEventListener("click", stopPomo);
+      }
+
+      if (pomoResetBtn) {
+        pomoResetBtn.addEventListener("click", function () {
+          stopPomo();
+          pomoRemaining = pomoDuration;
+          updatePomoUI();
+        });
+      }
+
+      updatePomoUI();
+      renderBoard();
+    })();
+  </script>
+</body>
+</html>
